@@ -118,7 +118,7 @@ const workSamples = [
     title: 'Student Storytelling Series',
     type: 'Photography & content',
     summary: 'Visual stories centered on student experience, community life, and brand credibility.',
-    href: '',
+    action: 'albums',
   },
   {
     title: 'Short-Form Social Content',
@@ -130,7 +130,7 @@ const workSamples = [
 
 const directedVideos = [
   {
-    url: 'https://www.instagram.com/reels/DJJRKRttAfm/',
+    url: 'https://www.instagram.com/reel/DJJRKRttAfm/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
     platform: 'Instagram Reel',
     customTitle:
       'From day one, the new Keplerians are already loving it. Here’s what they’re enjoying most.',
@@ -162,6 +162,25 @@ const directedVideos = [
   {
     url: 'https://youtu.be/DRfNTGY6hAA',
     platform: 'YouTube',
+  },
+]
+
+const photoAlbums = [
+  {
+    url: 'https://www.flickr.com/photos/keplerhq/albums/72177720332508171/',
+    platform: 'Flickr Album',
+  },
+  {
+    url: 'https://www.flickr.com/photos/keplerhq/albums/72177720332172038/',
+    platform: 'Flickr Album',
+  },
+  {
+    url: 'https://www.flickr.com/photos/keplerhq/albums/72177720332760099',
+    platform: 'Flickr Album',
+  },
+  {
+    url: 'https://www.flickr.com/photos/keplerhq/albums/72177720332517941/',
+    platform: 'Flickr Album',
   },
 ]
 
@@ -383,6 +402,17 @@ function App() {
     })),
   )
   const [activeVideoId, setActiveVideoId] = useState('')
+  const [isAlbumModalOpen, setIsAlbumModalOpen] = useState(false)
+  const [photoItems, setPhotoItems] = useState(
+    photoAlbums.map((album, index) => ({
+      ...album,
+      id: `${album.platform}-${index}`,
+      title: 'Loading album...',
+      featureImage: '',
+      status: 'idle',
+    })),
+  )
+  const [activePhotoId, setActivePhotoId] = useState('')
   const [viewerScale, setViewerScale] = useState(1)
   const viewerApiRef = useRef(null)
   const viewerScrollRef = useRef(null)
@@ -476,6 +506,69 @@ function App() {
     setActiveVideoId(firstVideoId)
   }, [isVideoModalOpen])
 
+  useEffect(() => {
+    if (!isAlbumModalOpen) {
+      setActivePhotoId('')
+      return
+    }
+
+    let ignore = false
+
+    const loadAlbumMetadata = async () => {
+      const requests = photoAlbums.map(async (album, index) => {
+        try {
+          const endpoint = `https://noembed.com/embed?url=${encodeURIComponent(album.url)}`
+          const response = await fetch(endpoint)
+
+          if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`)
+          }
+
+          const data = await response.json()
+
+          return {
+            ...album,
+            id: `${album.platform}-${index}`,
+            title: data.title || `Photography album ${index + 1}`,
+            featureImage: data.thumbnail_url || '',
+            status: 'ready',
+          }
+        } catch {
+          return {
+            ...album,
+            id: `${album.platform}-${index}`,
+            title: `Photography album ${index + 1}`,
+            featureImage: '',
+            status: 'error',
+          }
+        }
+      })
+
+      const results = await Promise.all(requests)
+
+      if (!ignore) {
+        setPhotoItems(results)
+      }
+    }
+
+    setPhotoItems(
+      photoAlbums.map((album, index) => ({
+        ...album,
+        id: `${album.platform}-${index}`,
+        title: 'Loading album...',
+        featureImage: '',
+        status: 'loading',
+      })),
+    )
+
+    setActivePhotoId(`${photoAlbums[0].platform}-0`)
+    loadAlbumMetadata()
+
+    return () => {
+      ignore = true
+    }
+  }, [isAlbumModalOpen])
+
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))
   }
@@ -490,6 +583,7 @@ function App() {
   const activeVideoEmbedUrl = activeVideo
     ? getVideoEmbedUrl(activeVideo.url, activeVideo.platform)
     : ''
+  const activePhoto = photoItems.find((album) => album.id === activePhotoId) || photoItems[0]
   const viewerControlPlugin = useMemo(
     () => ({
       install: (pluginFunctions) => {
@@ -922,6 +1016,15 @@ function App() {
                       View directed videos
                       <Icon name="arrow" />
                     </button>
+                  ) : item.action === 'albums' ? (
+                    <button
+                      type="button"
+                      onClick={() => setIsAlbumModalOpen(true)}
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[var(--heading)]"
+                    >
+                      View photo albums
+                      <Icon name="arrow" />
+                    </button>
                   ) : (
                     <p className="mt-5 text-sm text-[var(--muted)]">
                       Portfolio link can be added here.
@@ -1207,6 +1310,135 @@ function App() {
                     className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
                   >
                     Open video
+                    <Icon name="arrow" />
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {isAlbumModalOpen ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm sm:p-6">
+          <div className="flex h-[min(88vh,820px)] w-full max-w-6xl flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-[var(--panel-strong)] shadow-[var(--shadow)]">
+            <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4 sm:px-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                  Photography & Content
+                </p>
+                <h3 className="mt-1 text-base font-semibold text-[var(--heading)]">
+                  Album List
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsAlbumModalOpen(false)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-[var(--heading)] transition hover:border-[var(--accent)]"
+                aria-label="Close photo albums modal"
+              >
+                <Icon name="close" />
+              </button>
+            </div>
+
+            <div className="grid min-h-0 flex-1 gap-0 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="border-b border-[var(--line)] p-4 sm:p-5 lg:border-b-0 lg:border-r">
+                <div className="overflow-hidden rounded-[1.25rem] border border-[var(--line)] bg-[var(--panel)]">
+                  <div className="aspect-[4/3] w-full bg-slate-200/60">
+                    {activePhoto?.featureImage ? (
+                      <img
+                        src={activePhoto.featureImage}
+                        alt={activePhoto.title}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center px-6 text-center text-sm text-[var(--muted)]">
+                        Featured image unavailable for this album.
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {activePhoto ? (
+                  <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4">
+                    <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
+                      {activePhoto.platform}
+                    </p>
+                    <h4 className="mt-2 text-base font-semibold text-[var(--heading)]">
+                      {activePhoto.title}
+                    </h4>
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="min-h-0 overflow-auto px-5 py-5 sm:px-6">
+                <div className="space-y-4">
+                  {photoItems.map((album, index) => (
+                    <article
+                      key={album.id}
+                      className={`flex h-full flex-col rounded-2xl border p-4 transition sm:p-5 ${
+                        album.id === activePhotoId
+                          ? 'border-[var(--accent)] bg-[var(--panel)]'
+                          : 'border-[var(--line)] bg-[var(--panel)]'
+                      }`}
+                    >
+                      <div className="flex flex-col gap-4">
+                        <div>
+                          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
+                            {album.platform}
+                          </p>
+                          <h4 className="mt-2 text-base font-semibold text-[var(--heading)]">
+                            {album.title || `Photography album ${index + 1}`}
+                          </h4>
+                        </div>
+
+                        <p className="text-sm text-[var(--muted)]">
+                          {album.status === 'loading' ? 'Fetching album title...' : 'Selected work album'}
+                        </p>
+                      </div>
+
+                      <div className="mt-auto flex flex-col gap-2 pt-4 sm:flex-row">
+                        <button
+                          type="button"
+                          onClick={() => setActivePhotoId(album.id)}
+                          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                        >
+                          View here
+                          <Icon name="arrow" />
+                        </button>
+                        <a
+                          href={album.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                        >
+                          Open album
+                          <Icon name="arrow" />
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-[var(--line)] px-5 py-4 sm:px-6">
+              <div className="flex flex-wrap justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setIsAlbumModalOpen(false)}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                >
+                  Close
+                </button>
+                {activePhoto ? (
+                  <a
+                    href={activePhoto.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                  >
+                    Open album
                     <Icon name="arrow" />
                   </a>
                 ) : null}
