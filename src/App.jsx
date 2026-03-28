@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Document, Page, pdfjs } from 'react-pdf'
-
-pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  'pdfjs-dist/build/pdf.worker.min.mjs',
-  import.meta.url,
-).toString()
+import { Viewer, Worker } from '@react-pdf-viewer/core'
+import '@react-pdf-viewer/core/lib/styles/index.css'
 
 const navItems = [
   { label: 'Home', href: '#home' },
@@ -315,94 +311,12 @@ function App() {
     return storedTheme || 'dark'
   })
   const [activeCertificate, setActiveCertificate] = useState(null)
-  const [certificatePage, setCertificatePage] = useState(1)
-  const [certificatePages, setCertificatePages] = useState(0)
-  const [previewWidth, setPreviewWidth] = useState(820)
-  const [certificateBlobUrl, setCertificateBlobUrl] = useState('')
   const [certificateError, setCertificateError] = useState('')
-  const [isCertificateLoading, setIsCertificateLoading] = useState(false)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
   }, [theme])
-
-  useEffect(() => {
-    const updatePreviewWidth = () => {
-      if (window.innerWidth < 640) {
-        setPreviewWidth(Math.max(window.innerWidth - 56, 240))
-        return
-      }
-
-      if (window.innerWidth < 1024) {
-        setPreviewWidth(Math.min(window.innerWidth - 96, 720))
-        return
-      }
-
-      setPreviewWidth(820)
-    }
-
-    updatePreviewWidth()
-    window.addEventListener('resize', updatePreviewWidth)
-
-    return () => window.removeEventListener('resize', updatePreviewWidth)
-  }, [])
-
-  useEffect(() => {
-    if (!activeCertificate) {
-      setCertificateBlobUrl('')
-      setCertificateError('')
-      setIsCertificateLoading(false)
-      return
-    }
-
-    let ignore = false
-    let objectUrl = ''
-
-    const loadCertificate = async () => {
-      setIsCertificateLoading(true)
-      setCertificateError('')
-      setCertificateBlobUrl('')
-
-      try {
-        const response = await fetch(activeCertificate.file)
-
-        if (!response.ok) {
-          throw new Error(`Request failed with status ${response.status}`)
-        }
-
-        const blob = await response.blob()
-
-        if (!blob.size) {
-          throw new Error('The PDF file is empty, i.e. its size is zero bytes.')
-        }
-
-        if (!ignore) {
-          objectUrl = URL.createObjectURL(blob)
-          setCertificateBlobUrl(objectUrl)
-        }
-      } catch (error) {
-        if (!ignore) {
-          setCertificateError(
-            error instanceof Error ? error.message : 'Unable to load certificate preview.',
-          )
-        }
-      } finally {
-        if (!ignore) {
-          setIsCertificateLoading(false)
-        }
-      }
-    }
-
-    loadCertificate()
-
-    return () => {
-      ignore = true
-      if (objectUrl) {
-        URL.revokeObjectURL(objectUrl)
-      }
-    }
-  }, [activeCertificate])
 
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))
@@ -683,8 +597,7 @@ function App() {
                           <button
                             type="button"
                             onClick={() => {
-                              setCertificatePage(1)
-                              setCertificatePages(0)
+                              setCertificateError('')
                               setActiveCertificate(item)
                             }}
                             className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-3 py-2 text-xs font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
@@ -847,69 +760,28 @@ function App() {
             </div>
 
             <div className="flex-1 bg-white">
-              <div className="flex h-full items-center justify-center overflow-auto bg-slate-200/70 p-3 sm:p-5">
-                {isCertificateLoading ? (
-                  <p className="text-sm font-medium text-slate-700">Loading certificate...</p>
-                ) : null}
-
+              <div className="h-full overflow-hidden bg-slate-200/70 p-2 sm:p-4">
                 {certificateError ? (
-                  <div className="max-w-md rounded-2xl border border-slate-300 bg-white p-5 text-center text-sm text-slate-700">
-                    Preview is unavailable in-app for this file. Use <span className="font-semibold">Open PDF</span> below.
-                    <p className="mt-3 text-xs text-slate-500">{certificateError}</p>
+                  <div className="flex h-full items-center justify-center">
+                    <div className="max-w-md rounded-2xl border border-slate-300 bg-white p-5 text-center text-sm text-slate-700">
+                      Preview is unavailable in-app for this file. Use <span className="font-semibold">Open PDF</span> below.
+                      <p className="mt-3 text-xs text-slate-500">{certificateError}</p>
+                    </div>
                   </div>
-                ) : null}
-
-                {certificateBlobUrl ? (
-                  <Document
-                    file={certificateBlobUrl}
-                    onLoadSuccess={({ numPages }) => {
-                      setCertificatePages(numPages)
-                      setCertificatePage(1)
-                    }}
-                    onLoadError={(error) => {
-                      setCertificatePages(0)
-                      setCertificateError(error.message)
-                    }}
-                    loading={null}
-                  >
-                    <Page
-                      pageNumber={certificatePage}
-                      width={previewWidth}
-                      renderAnnotationLayer={false}
-                      renderTextLayer={false}
+                ) : (
+                  <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.4.120/build/pdf.worker.min.js">
+                    <Viewer
+                      fileUrl={activeCertificate.file}
+                      onDocumentLoadFail={(error) => {
+                        setCertificateError(error.message)
+                      }}
                     />
-                  </Document>
-                ) : null}
+                  </Worker>
+                )}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] px-5 py-4 sm:px-6">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setCertificatePage((page) => Math.max(page - 1, 1))}
-                  disabled={certificatePage <= 1}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition enabled:hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  Previous
-                </button>
-                <span className="text-sm text-[var(--muted)]">
-                  Page {certificatePage} of {certificatePages || 1}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setCertificatePage((page) =>
-                      Math.min(page + 1, certificatePages || 1),
-                    )
-                  }
-                  disabled={!certificatePages || certificatePage >= certificatePages}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition enabled:hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  Next
-                </button>
-              </div>
-
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[var(--line)] px-5 py-4 sm:px-6">
               <div className="flex flex-wrap justify-end gap-3">
               <button
                 type="button"
