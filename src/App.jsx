@@ -1,120 +1,641 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useEffect, useState } from 'react'
 
-function App() {
-  const [count, setCount] = useState(0)
+const navItems = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Work', href: '#work' },
+  { label: 'Contact', href: '#contact' },
+]
+
+const highlightCards = [
+  {
+    title: 'Video Direction',
+    text: 'Plans and produces campaign, event, and story-led video content with a clear editorial standard.',
+    icon: 'play',
+  },
+  {
+    title: 'Photography',
+    text: 'Captures campus life, institutional events, and human-centered visuals that strengthen brand presence.',
+    icon: 'camera',
+  },
+  {
+    title: 'Social Media',
+    text: 'Builds consistent content flows across Instagram, TikTok, and LinkedIn with audience-aware execution.',
+    icon: 'share',
+  },
+  {
+    title: 'Event Communication',
+    text: 'Coordinates event coverage, logistics, and supporting assets so each activation lands with clarity.',
+    icon: 'calendar',
+  },
+]
+
+const strengths = [
+  { label: 'Content strategy', value: '92%' },
+  { label: 'Video & editing', value: '90%' },
+  { label: 'Photography', value: '88%' },
+  { label: 'Graphic design', value: '84%' },
+  { label: 'Social media management', value: '89%' },
+  { label: 'Project coordination', value: '86%' },
+]
+
+const experience = [
+  {
+    role: 'Communications Officer',
+    org: 'Kepler Organization',
+    period: 'Sep 2025 - Present',
+    points: [
+      'Lead storytelling and content production to strengthen visibility across institutional channels.',
+      'Direct video shoots, photography, short-form content, and branded visual materials.',
+      'Coordinate events, communication assets, posting schedules, and cross-team alignment.',
+    ],
+  },
+  {
+    role: 'Communications Intern',
+    org: 'Kepler College',
+    period: 'Mar 2024 - Sep 2025',
+    points: [
+      'Supported campaign content, social media publishing, photography, and event coverage.',
+      'Designed posters and digital assets while contributing to audience engagement efforts.',
+      'Worked across teams to keep communication timely, polished, and consistent.',
+    ],
+  },
+  {
+    role: 'Kepler Ambassador',
+    org: 'Kepler & Kepler College',
+    period: 'Oct 2023 - Mar 2025',
+    points: [
+      'Represented the institution in outreach activities, tours, and student-facing events.',
+      'Shared student stories and program information to support awareness and recruitment.',
+      'Served as a clear link between prospective students, current learners, and the institution.',
+    ],
+  },
+]
+
+const education = [
+  {
+    title: 'B.A. in Project Management',
+    place: 'Kepler College, Kigali',
+    period: '2022 - 2025',
+  },
+  {
+    title: 'Advanced Diploma in Biology, Chemistry, Geography',
+    place: 'Ecole Secondaire Gishoma, Rusizi',
+    period: '2017 - 2019',
+  },
+]
+
+const credentials = [
+  {
+    title: 'Professional Scrum Master I',
+    meta: 'Scrum.org certification',
+  },
+  {
+    title: 'ICDL',
+    meta: 'Digital productivity certification',
+  },
+]
+
+const workSamples = [
+  {
+    title: 'Campaign Video Direction',
+    type: 'Video production',
+    summary: 'Strategic video direction and editing for campaigns, events, and institutional storytelling.',
+    href: '',
+  },
+  {
+    title: 'Student Storytelling Series',
+    type: 'Photography & content',
+    summary: 'Visual stories centered on student experience, community life, and brand credibility.',
+    href: '',
+  },
+  {
+    title: 'Short-Form Social Content',
+    type: 'Reels, TikTok, LinkedIn',
+    summary: 'Fast, platform-aware content designed for reach, retention, and consistent brand presence.',
+    href: '',
+  },
+]
+
+const quickFacts = [
+  'Kigali, Rwanda',
+  'English, Kinyarwanda',
+  'Project Management background',
+  'Open to communication-focused roles',
+]
+
+function Icon({ name, className = 'h-4 w-4' }) {
+  const common = {
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.8',
+    viewBox: '0 0 24 24',
+    className,
+    'aria-hidden': 'true',
+  }
+
+  if (name === 'play') {
+    return (
+      <svg {...common}>
+        <path d="M8 6.5v11l9-5.5-9-5.5Z" />
+      </svg>
+    )
+  }
+
+  if (name === 'camera') {
+    return (
+      <svg {...common}>
+        <path d="M4 8.5h3l1.5-2h7l1.5 2H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z" />
+        <circle cx="12" cy="13" r="3.2" />
+      </svg>
+    )
+  }
+
+  if (name === 'share') {
+    return (
+      <svg {...common}>
+        <circle cx="18" cy="5" r="2.5" />
+        <circle cx="6" cy="12" r="2.5" />
+        <circle cx="18" cy="19" r="2.5" />
+        <path d="M8.4 11 15.6 6.1M8.4 13l7.2 4.9" />
+      </svg>
+    )
+  }
+
+  if (name === 'calendar') {
+    return (
+      <svg {...common}>
+        <path d="M7 3v3M17 3v3M4 8h16M5 5.5h14a1 1 0 0 1 1 1V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a1 1 0 0 1 1-1Z" />
+      </svg>
+    )
+  }
+
+  if (name === 'download') {
+    return (
+      <svg {...common}>
+        <path d="M12 4v10M8 10.5 12 14.5l4-4M5 19h14" />
+      </svg>
+    )
+  }
+
+  if (name === 'sun') {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="3.5" />
+        <path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3" />
+      </svg>
+    )
+  }
+
+  if (name === 'moon') {
+    return (
+      <svg {...common}>
+        <path d="M20 14.2A7.5 7.5 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2Z" />
+      </svg>
+    )
+  }
+
+  if (name === 'arrow') {
+    return (
+      <svg {...common}>
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    )
+  }
+
+  if (name === 'mail') {
+    return (
+      <svg {...common}>
+        <path d="M4 6.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z" />
+        <path d="m4 8 8 5 8-5" />
+      </svg>
+    )
+  }
+
+  if (name === 'phone') {
+    return (
+      <svg {...common}>
+        <path d="M6.7 4.5h2.7l1.2 3.8-1.6 1.3a15.4 15.4 0 0 0 5.4 5.4l1.3-1.6 3.8 1.2v2.7a1.6 1.6 0 0 1-1.6 1.6A15.9 15.9 0 0 1 5.1 6.1a1.6 1.6 0 0 1 1.6-1.6Z" />
+      </svg>
+    )
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <svg {...common}>
+      <circle cx="12" cy="12" r="9" />
+    </svg>
+  )
+}
 
-      <div className="ticks"></div>
+function SectionIntro({ label, title, text }) {
+  return (
+    <div className="max-w-2xl">
+      <p className="text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-[var(--accent-strong)]">
+        {label}
+      </p>
+      <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[var(--heading)] sm:text-3xl">
+        {title}
+      </h2>
+      <p className="mt-4 text-sm leading-7 text-[var(--muted)] sm:text-[0.95rem]">
+        {text}
+      </p>
+    </div>
+  )
+}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+function App() {
+  const [theme, setTheme] = useState('light')
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+  useEffect(() => {
+    const storedTheme = localStorage.getItem('theme')
+    const preferredDark =
+      window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+    const initialTheme = storedTheme || (preferredDark ? 'dark' : 'light')
+
+    setTheme(initialTheme)
+    document.documentElement.dataset.theme = initialTheme
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))
+  }
+
+  return (
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] transition-colors duration-300">
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-5 sm:px-6 lg:px-8">
+        <header className="sticky top-4 z-30 mb-6">
+          <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-[var(--line)] bg-[color:var(--panel-strong)]/85 px-4 py-3 shadow-[var(--shadow)] backdrop-blur">
+            <a
+              href="#home"
+              className="text-sm font-semibold tracking-[0.22em] text-[var(--heading)] uppercase"
+            >
+              Alexis
+            </a>
+
+            <nav className="hidden items-center gap-6 lg:flex">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--muted)] transition hover:text-[var(--heading)]"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-xs font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+              aria-label="Toggle light and dark mode"
+            >
+              <Icon name={theme === 'light' ? 'moon' : 'sun'} className="h-4 w-4" />
+              {theme === 'light' ? 'Dark' : 'Light'}
+            </button>
+          </div>
+        </header>
+
+        <main className="space-y-6">
+          <section
+            id="home"
+            className="hero-grid overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--panel-strong)] shadow-[var(--shadow)]"
+          >
+            <div className="relative flex flex-col justify-between gap-8 px-6 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+              <div className="absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_top_left,_rgba(193,109,74,0.22),_transparent_60%)]" />
+              <div className="relative flex flex-wrap items-center gap-3">
+                <span className="rounded-full border border-[var(--line)] bg-[var(--panel)] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[var(--accent-strong)]">
+                  Communications Portfolio
+                </span>
+                <span className="rounded-full border border-[var(--line)] px-3 py-1 text-[0.72rem] text-[var(--muted)]">
+                  Kigali, Rwanda
+                </span>
+              </div>
+
+              <div className="relative max-w-2xl">
+                <p className="text-[0.78rem] font-semibold uppercase tracking-[0.32em] text-[var(--accent-strong)]">
+                  Communications Officer
+                </p>
+                <h1 className="mt-4 max-w-xl text-4xl font-semibold leading-tight tracking-[-0.05em] text-[var(--heading)] sm:text-5xl">
+                  Calm, strategic communication built through strong visual storytelling.
+                </h1>
+                <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)] sm:text-[0.98rem]">
+                  Alexis Ndayishimiye combines content production, social media execution,
+                  event coordination, and project discipline to help institutions communicate
+                  with clarity and credibility.
+                </p>
+              </div>
+
+              <div className="relative flex flex-wrap gap-3">
+                <a
+                  href="/resume.docx"
+                  download
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition hover:translate-y-[-1px]"
+                >
+                  <Icon name="download" />
+                  Download Resume
+                </a>
+                <a
+                  href="#work"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--panel)] px-5 py-3 text-sm font-semibold text-[var(--heading)] transition hover:border-[var(--accent)]"
+                >
+                  View Work Areas
+                  <Icon name="arrow" />
+                </a>
+              </div>
+
+              <div className="relative grid gap-3 sm:grid-cols-2">
+                {quickFacts.map((fact) => (
+                  <div
+                    key={fact}
+                    className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] px-4 py-3 text-sm text-[var(--muted)]"
+                  >
+                    {fact}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative flex min-h-[420px] items-end justify-center overflow-hidden px-6 pt-8 sm:px-10 lg:px-0">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(193,109,74,0.18),_transparent_52%),linear-gradient(180deg,transparent,rgba(13,17,26,0.06))]" />
+              <div className="absolute bottom-6 h-[78%] w-[78%] rounded-full bg-[var(--hero-halo)] blur-3xl" />
+              <div className="absolute bottom-0 h-[76%] w-[82%] rounded-t-[50%] border border-[var(--line)] bg-[var(--hero-card)]" />
+              <img
+                src="/profile.jpeg"
+                alt="Portrait of Alexis Ndayishimiye"
+                className="relative z-10 h-auto max-h-[480px] w-full max-w-md object-contain"
+              />
+            </div>
+          </section>
+
+          <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <div
+              id="about"
+              className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8"
+            >
+              <SectionIntro
+                label="About"
+                title="A communications profile shaped by execution, not noise."
+                text="With experience across video, photography, design, social media, and event communication, Alexis brings a practical and composed approach to brand storytelling. His work is focused on making information clear, visual, and engaging without losing professionalism."
+              />
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {highlightCards.map((item) => (
+                  <article
+                    key={item.title}
+                    className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                      <Icon name={item.icon} />
+                    </div>
+                    <h3 className="mt-4 text-base font-semibold text-[var(--heading)]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
+                      {item.text}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <aside className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8">
+              <SectionIntro
+                label="Strengths"
+                title="Core areas of contribution"
+                text="A blend of creative production and operational discipline makes the work reliable from concept to delivery."
+              />
+
+              <div className="mt-8 space-y-5">
+                {strengths.map((item) => (
+                  <div key={item.label}>
+                    <div className="mb-2 flex items-center justify-between text-sm">
+                      <span className="text-[var(--heading)]">{item.label}</span>
+                      <span className="text-[var(--muted)]">{item.value}</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-[var(--track)]">
+                      <div
+                        className="h-2 rounded-full bg-[var(--accent)]"
+                        style={{ width: item.value }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5">
+                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[var(--accent-strong)]">
+                  Tools & workflow
+                </p>
+                <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                  Agile project thinking, Microsoft Office, content planning, production
+                  scheduling, editing, visual design, and cross-team communication.
+                </p>
+              </div>
+            </aside>
+          </section>
+
+          <section
+            id="experience"
+            className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8"
+          >
+            <SectionIntro
+              label="Resume"
+              title="Experience and preparation"
+              text="A focused track record across communications delivery, institutional storytelling, outreach, and project-oriented academic training."
+            />
+
+            <div className="mt-8 grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
+              <div className="space-y-4">
+                {experience.map((item) => (
+                  <article
+                    key={`${item.role}-${item.period}`}
+                    className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5 sm:p-6"
+                  >
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div>
+                        <h3 className="text-lg font-semibold text-[var(--heading)]">
+                          {item.role}
+                        </h3>
+                        <p className="mt-1 text-sm text-[var(--accent-strong)]">{item.org}</p>
+                      </div>
+                      <span className="rounded-full border border-[var(--line)] px-3 py-1 text-[0.72rem] text-[var(--muted)]">
+                        {item.period}
+                      </span>
+                    </div>
+
+                    <div className="mt-4 space-y-3">
+                      {item.points.map((point) => (
+                        <p key={point} className="text-sm leading-7 text-[var(--muted)]">
+                          {point}
+                        </p>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div className="space-y-4">
+                <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5">
+                  <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[var(--accent-strong)]">
+                    Education
+                  </p>
+                  <div className="mt-4 space-y-4">
+                    {education.map((item) => (
+                      <div key={item.title}>
+                        <h3 className="text-sm font-semibold text-[var(--heading)]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-sm text-[var(--muted)]">{item.place}</p>
+                        <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
+                          {item.period}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5">
+                  <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[var(--accent-strong)]">
+                    Certifications
+                  </p>
+                  <div className="mt-4 space-y-4">
+                    {credentials.map((item) => (
+                      <div key={item.title} className="rounded-xl border border-[var(--line)] p-4">
+                        <h3 className="text-sm font-semibold text-[var(--heading)]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-sm text-[var(--muted)]">{item.meta}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5">
+                  <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[var(--accent-strong)]">
+                    Downloads
+                  </p>
+                  <div className="mt-4 flex flex-col gap-3">
+                    <a
+                      href="/resume.docx"
+                      download
+                      className="inline-flex items-center justify-between rounded-xl border border-[var(--line)] px-4 py-3 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                    >
+                      Resume
+                      <Icon name="download" />
+                    </a>
+                    <a
+                      href="/communications-officer-role.docx"
+                      download
+                      className="inline-flex items-center justify-between rounded-xl border border-[var(--line)] px-4 py-3 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                    >
+                      Role Profile
+                      <Icon name="download" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="work"
+            className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8"
+          >
+            <SectionIntro
+              label="Portfolio"
+              title="Selected work categories"
+              text="This section is prepared for portfolio links hosted on cloud storage or external platforms. The structure stays concise so the work remains the focus."
+            />
+
+            <div className="mt-8 grid gap-4 lg:grid-cols-3">
+              {workSamples.map((item) => (
+                <article
+                  key={item.title}
+                  className="flex h-full flex-col rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5"
+                >
+                  <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
+                    {item.type}
+                  </p>
+                  <h3 className="mt-3 text-lg font-semibold text-[var(--heading)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-7 text-[var(--muted)]">
+                    {item.summary}
+                  </p>
+
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[var(--heading)]"
+                    >
+                      Open project
+                      <Icon name="arrow" />
+                    </a>
+                  ) : (
+                    <p className="mt-5 text-sm text-[var(--muted)]">
+                      Portfolio link can be added here.
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section
+            id="contact"
+            className="grid gap-6 rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8 lg:grid-cols-[1fr_0.9fr]"
+          >
+            <div>
+              <SectionIntro
+                label="Contact"
+                title="Available for communication, media, and content-focused opportunities."
+                text="For roles, collaborations, or project conversations, the best entry point is direct email. The tone of the work stays thoughtful, steady, and audience-aware."
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <a
+                href="mailto:alexissndayishimiyee@gmail.com"
+                className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5 transition hover:border-[var(--accent)]"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                  <Icon name="mail" />
+                </div>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                  Email
+                </p>
+                <p className="mt-2 text-sm text-[var(--heading)]">
+                  alexissndayishimiyee@gmail.com
+                </p>
+              </a>
+
+              <a
+                href="tel:+250788290692"
+                className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5 transition hover:border-[var(--accent)]"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                  <Icon name="phone" />
+                </div>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                  Phone
+                </p>
+                <p className="mt-2 text-sm text-[var(--heading)]">+250 788 290 692</p>
+              </a>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
   )
 }
 
