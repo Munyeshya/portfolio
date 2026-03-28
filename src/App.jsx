@@ -696,7 +696,6 @@ function App() {
             className="hero-grid scroll-mt-28 overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--panel-strong)] shadow-[var(--shadow)]"
           >
             <div className="relative flex flex-col justify-between gap-6 px-6 py-7 sm:px-8 sm:py-8 lg:px-10 lg:py-9">
-              <div className="absolute inset-x-0 top-0 h-32 bg-[radial-gradient(circle_at_top_left,_rgba(193,109,74,0.22),_transparent_60%)]" />
               <div className="relative flex flex-wrap items-center gap-3">
                 <span className="rounded-full border border-[var(--line)] bg-[var(--panel)] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[var(--accent-strong)]">
                   Communications Portfolio
