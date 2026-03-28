@@ -318,6 +318,9 @@ function App() {
   const [certificatePage, setCertificatePage] = useState(1)
   const [certificatePages, setCertificatePages] = useState(0)
   const [previewWidth, setPreviewWidth] = useState(820)
+  const [certificateData, setCertificateData] = useState(null)
+  const [certificateError, setCertificateError] = useState('')
+  const [isCertificateLoading, setIsCertificateLoading] = useState(false)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -344,6 +347,53 @@ function App() {
 
     return () => window.removeEventListener('resize', updatePreviewWidth)
   }, [])
+
+  useEffect(() => {
+    if (!activeCertificate) {
+      setCertificateData(null)
+      setCertificateError('')
+      setIsCertificateLoading(false)
+      return
+    }
+
+    let ignore = false
+
+    const loadCertificate = async () => {
+      setIsCertificateLoading(true)
+      setCertificateError('')
+      setCertificateData(null)
+
+      try {
+        const response = await fetch(activeCertificate.file)
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`)
+        }
+
+        const buffer = await response.arrayBuffer()
+
+        if (!ignore) {
+          setCertificateData(new Uint8Array(buffer))
+        }
+      } catch (error) {
+        if (!ignore) {
+          setCertificateError(
+            error instanceof Error ? error.message : 'Unable to load certificate preview.',
+          )
+        }
+      } finally {
+        if (!ignore) {
+          setIsCertificateLoading(false)
+        }
+      }
+    }
+
+    loadCertificate()
+
+    return () => {
+      ignore = true
+    }
+  }, [activeCertificate])
 
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))
@@ -789,31 +839,38 @@ function App() {
 
             <div className="flex-1 bg-white">
               <div className="flex h-full items-center justify-center overflow-auto bg-slate-200/70 p-3 sm:p-5">
-                <Document
-                  file={activeCertificate.file}
-                  loading={
-                    <p className="text-sm font-medium text-slate-700">Loading certificate...</p>
-                  }
-                  onLoadSuccess={({ numPages }) => {
-                    setCertificatePages(numPages)
-                    setCertificatePage(1)
-                  }}
-                  onLoadError={() => {
-                    setCertificatePages(0)
-                  }}
-                  error={
-                    <div className="max-w-md rounded-2xl border border-slate-300 bg-white p-5 text-center text-sm text-slate-700">
-                      Preview is unavailable in-app for this file. Use <span className="font-semibold">Open PDF</span> below.
-                    </div>
-                  }
-                >
-                  <Page
-                    pageNumber={certificatePage}
-                    width={previewWidth}
-                    renderAnnotationLayer={false}
-                    renderTextLayer={false}
-                  />
-                </Document>
+                {isCertificateLoading ? (
+                  <p className="text-sm font-medium text-slate-700">Loading certificate...</p>
+                ) : null}
+
+                {certificateError ? (
+                  <div className="max-w-md rounded-2xl border border-slate-300 bg-white p-5 text-center text-sm text-slate-700">
+                    Preview is unavailable in-app for this file. Use <span className="font-semibold">Open PDF</span> below.
+                    <p className="mt-3 text-xs text-slate-500">{certificateError}</p>
+                  </div>
+                ) : null}
+
+                {certificateData ? (
+                  <Document
+                    file={{ data: certificateData }}
+                    onLoadSuccess={({ numPages }) => {
+                      setCertificatePages(numPages)
+                      setCertificatePage(1)
+                    }}
+                    onLoadError={(error) => {
+                      setCertificatePages(0)
+                      setCertificateError(error.message)
+                    }}
+                    loading={null}
+                  >
+                    <Page
+                      pageNumber={certificatePage}
+                      width={previewWidth}
+                      renderAnnotationLayer={false}
+                      renderTextLayer={false}
+                    />
+                  </Document>
+                ) : null}
               </div>
             </div>
 
