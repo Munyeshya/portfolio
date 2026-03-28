@@ -1142,52 +1142,53 @@ function App() {
 
               <div className="min-h-0 overflow-auto px-5 py-5 sm:px-6">
                 <div className="space-y-4">
-                {videoItems.map((video, index) => (
-                  <article
-                    key={video.id}
-                    className={`flex h-full flex-col rounded-2xl border p-4 transition sm:p-5 ${
-                      video.id === activeVideoId
-                        ? 'border-[var(--accent)] bg-[var(--panel)]'
-                        : 'border-[var(--line)] bg-[var(--panel)]'
-                    }`}
-                  >
-                    <div className="flex flex-col gap-4">
-                      <div>
-                        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
-                          {video.platform}
+                  {videoItems.map((video, index) => (
+                    <article
+                      key={video.id}
+                      className={`flex h-full flex-col rounded-2xl border p-4 transition sm:p-5 ${
+                        video.id === activeVideoId
+                          ? 'border-[var(--accent)] bg-[var(--panel)]'
+                          : 'border-[var(--line)] bg-[var(--panel)]'
+                      }`}
+                    >
+                      <div className="flex flex-col gap-4">
+                        <div>
+                          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
+                            {video.platform}
+                          </p>
+                          <h4 className="mt-2 text-base font-semibold text-[var(--heading)]">
+                            {video.title || `Directed video ${index + 1}`}
+                          </h4>
+                        </div>
+
+                        <p className="min-h-[5.5rem] text-sm leading-7 text-[var(--muted)]">
+                          {video.status === 'loading'
+                            ? 'Fetching video metadata...'
+                            : video.description}
                         </p>
-                        <h4 className="mt-2 text-base font-semibold text-[var(--heading)]">
-                          {video.title || `Directed video ${index + 1}`}
-                        </h4>
                       </div>
 
-                    <p className="min-h-[5.5rem] text-sm leading-7 text-[var(--muted)]">
-                      {video.status === 'loading'
-                        ? 'Fetching video metadata...'
-                        : video.description}
-                    </p>
-
-                    <div className="mt-auto flex flex-col gap-2 pt-4 sm:flex-row">
-                      <button
-                        type="button"
-                        onClick={() => setActiveVideoId(video.id)}
-                        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
-                      >
-                        View here
-                        <Icon name="arrow" />
-                      </button>
-                      <a
-                        href={video.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
-                      >
-                        Open video
-                        <Icon name="arrow" />
-                      </a>
-                    </div>
-                  </article>
-                ))}
+                      <div className="mt-auto flex flex-col gap-2 pt-4 sm:flex-row">
+                        <button
+                          type="button"
+                          onClick={() => setActiveVideoId(video.id)}
+                          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                        >
+                          View here
+                          <Icon name="arrow" />
+                        </button>
+                        <a
+                          href={video.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                        >
+                          Open video
+                          <Icon name="arrow" />
+                        </a>
+                      </div>
+                    </article>
+                  ))}
                 </div>
               </div>
             </div>
