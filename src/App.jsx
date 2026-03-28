@@ -120,12 +120,6 @@ const workSamples = [
     summary: 'Visual stories centered on student experience, community life, and brand credibility.',
     action: 'albums',
   },
-  {
-    title: 'Short-Form Social Content',
-    type: 'Reels, TikTok, LinkedIn',
-    summary: 'Fast, platform-aware content designed for reach, retention, and consistent brand presence.',
-    href: '',
-  },
 ]
 
 const directedVideos = [
@@ -1144,7 +1138,7 @@ function App() {
               </div>
             </div>
 
-            <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] bg-[var(--panel-strong)] px-5 py-4 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] bg-[var(--panel-strong)] px-5 py-4 sm:px-6">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -1300,7 +1294,7 @@ function App() {
               </div>
             </div>
 
-            <div className="border-t border-[var(--line)] px-5 py-4 sm:px-6">
+            <div className="border-t border-[var(--line)] bg-[var(--panel-strong)] px-5 py-4 sm:px-6">
               <div className="flex flex-wrap justify-end gap-3">
                 <button
                   type="button"
@@ -1456,7 +1450,7 @@ function App() {
               </div>
             </div>
 
-            <div className="border-t border-[var(--line)] px-5 py-4 sm:px-6">
+            <div className="border-t border-[var(--line)] bg-[var(--panel-strong)] px-5 py-4 sm:px-6">
               <div className="flex flex-wrap justify-end gap-3">
                 <button
                   type="button"
