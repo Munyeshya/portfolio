@@ -18,23 +18,23 @@ const navItems = [
 const highlightCards = [
   {
     title: 'Video Direction',
-    text: 'Plans and produces campaign, event, and story-led video content with a clear editorial standard.',
+    text: 'I direct campaign, event, and story-led video content with a clear editorial standard.',
     icon: 'play',
   },
   {
     title: 'Photography',
-    text: 'Captures campus life, institutional events, and human-centered visuals that strengthen brand presence.',
+    text: 'I capture campus life, institutional events, and human-centered visuals that strengthen brand presence.',
     icon: 'camera',
   },
   {
     title: 'Social Media',
-    text: 'Builds consistent content flows across Instagram, WhatsApp Channel, LinkedIn, and Twitter/X with audience-aware execution.',
+    text: 'I build consistent content flows across Instagram, WhatsApp Channel, LinkedIn, and Twitter/X with audience-aware execution.',
     icon: 'share',
     platforms: ['Instagram', 'WhatsApp Channel', 'LinkedIn', 'Twitter/X'],
   },
   {
     title: 'Event Communication',
-    text: 'Coordinates event coverage, logistics, and supporting assets so each activation lands with clarity.',
+    text: 'I coordinate event coverage, logistics, and supporting assets so each activation lands with clarity.',
     icon: 'calendar',
   },
 ]
@@ -54,9 +54,9 @@ const experience = [
     org: 'Kepler Organization',
     period: 'Sep 2025 - Present',
     points: [
-      'Lead storytelling and content production to strengthen visibility across institutional channels.',
-      'Direct video shoots, photography, short-form content, and branded visual materials.',
-      'Coordinate events, communication assets, posting schedules, and cross-team alignment.',
+      'I lead storytelling and content production to strengthen visibility across institutional channels.',
+      'I direct video shoots, photography, short-form content, and branded visual materials.',
+      'I coordinate events, communication assets, posting schedules, and cross-team alignment.',
     ],
   },
   {
@@ -64,9 +64,9 @@ const experience = [
     org: 'Kepler College',
     period: 'Mar 2024 - Sep 2025',
     points: [
-      'Supported campaign content, social media publishing, photography, and event coverage.',
-      'Designed posters and digital assets while contributing to audience engagement efforts.',
-      'Worked across teams to keep communication timely, polished, and consistent.',
+      'I supported campaign content, social media publishing, photography, and event coverage.',
+      'I designed posters and digital assets while contributing to audience engagement efforts.',
+      'I worked across teams to keep communication timely, polished, and consistent.',
     ],
   },
   {
@@ -74,9 +74,9 @@ const experience = [
     org: 'Kepler & Kepler College',
     period: 'Oct 2023 - Mar 2025',
     points: [
-      'Represented the institution in outreach activities, tours, and student-facing events.',
-      'Shared student stories and program information to support awareness and recruitment.',
-      'Served as a clear link between prospective students, current learners, and the institution.',
+      'I represented the institution in outreach activities, tours, and student-facing events.',
+      'I shared student stories and program information to support awareness and recruitment.',
+      'I served as a clear link between prospective students, current learners, and the institution.',
     ],
   },
 ]
@@ -111,13 +111,13 @@ const workSamples = [
   {
     title: 'Campaign Video Direction',
     type: 'Video production',
-    summary: 'Strategic video direction and editing for campaigns, events, and institutional storytelling.',
+    summary: 'A selection of video work I directed for campaigns, events, and institutional storytelling.',
     action: 'videos',
   },
   {
     title: 'Student Storytelling Series',
     type: 'Photography & content',
-    summary: 'Visual stories centered on student experience, community life, and brand credibility.',
+    summary: 'A selection of photography and content work I created around student experience, community life, and brand credibility.',
     action: 'albums',
   },
 ]
@@ -201,7 +201,7 @@ const quickFacts = [
   'Kigali, Rwanda',
   'English, Kinyarwanda',
   'Project Management background',
-  'Open to communication-focused roles',
+  'Available for communication-focused opportunities',
 ]
 
 function Icon({ name, className = 'h-4 w-4' }) {
@@ -254,6 +254,14 @@ function Icon({ name, className = 'h-4 w-4' }) {
     return (
       <svg {...common}>
         <path d="M12 4v10M8 10.5 12 14.5l4-4M5 19h14" />
+      </svg>
+    )
+  }
+
+  if (name === 'check') {
+    return (
+      <svg {...common}>
+        <path d="M6.5 12.5 10 16l7.5-8" />
       </svg>
     )
   }
@@ -710,15 +718,14 @@ function App() {
                   Communications Officer
                 </p>
                 <h1 className="mt-4 max-w-xl text-4xl font-semibold leading-tight tracking-[-0.05em] text-[var(--heading)] sm:text-5xl">
-                  Calm, strategic communication built through strong visual storytelling.
+                  I use visual storytelling to communicate with clarity, purpose, and confidence.
                 </h1>
                 <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)] sm:text-[0.98rem]">
                   <span className="font-semibold text-[var(--heading)]">
                     Alexis NDAYISHIMIYE
                   </span>{' '}
-                  combines content production, social media execution,
-                  event coordination, and project discipline to help institutions communicate
-                  with clarity and credibility.
+                  I work across content production, social media execution, event coordination,
+                  and project delivery to help institutions communicate with clarity and credibility.
                 </p>
               </div>
 
@@ -773,8 +780,8 @@ function App() {
             >
               <SectionIntro
                 label="About"
-                title="A communications profile shaped by execution, not noise."
-                text="With experience across video, photography, design, social media, and event communication, Alexis brings a practical and composed approach to brand storytelling. His work is focused on making information clear, visual, and engaging without losing professionalism."
+                title="My approach is practical, clear, and grounded in execution."
+                text="I work across video, photography, design, social media, and event communication. I focus on making stories clear, visual, and engaging while keeping the message professional and well structured."
               />
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -813,8 +820,8 @@ function App() {
             <aside className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8">
               <SectionIntro
                 label="Strengths"
-                title="Core areas of contribution"
-                text="A blend of creative production and operational discipline makes the work reliable from concept to delivery."
+                title="The work I bring to a team"
+                text="I combine creative production with operational discipline so ideas move smoothly from concept to delivery."
               />
 
               <div className="mt-8 space-y-5">
@@ -839,8 +846,8 @@ function App() {
                   Tools & workflow
                 </p>
                 <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                  Agile project thinking, Microsoft Office, content planning, production
-                  scheduling, editing, visual design, and cross-team communication.
+                  I work with agile project thinking, Microsoft Office, content planning,
+                  production scheduling, editing, visual design, and cross-team communication.
                 </p>
               </div>
             </aside>
@@ -853,7 +860,7 @@ function App() {
             <SectionIntro
               label="Resume"
               title="Experience and preparation"
-              text="A focused track record across communications delivery, institutional storytelling, outreach, and project-oriented academic training."
+              text="My background combines communications delivery, institutional storytelling, outreach work, and project-oriented academic training."
             />
 
             <div className="mt-8 grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
@@ -875,13 +882,16 @@ function App() {
                       </span>
                     </div>
 
-                    <div className="mt-4 space-y-3">
+                    <ol className="mt-4 space-y-3">
                       {item.points.map((point) => (
-                        <p key={point} className="text-sm leading-7 text-[var(--muted)]">
-                          {point}
-                        </p>
+                        <li key={point} className="flex items-start gap-3 text-sm leading-7 text-[var(--muted)]">
+                          <span className="mt-1 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                            <Icon name="check" className="h-3.5 w-3.5" />
+                          </span>
+                          <span>{point}</span>
+                        </li>
                       ))}
-                    </div>
+                    </ol>
                   </article>
                 ))}
               </div>
@@ -978,7 +988,7 @@ function App() {
             <SectionIntro
               label="Portfolio"
               title="Selected work categories"
-              text="This section is prepared for portfolio links hosted on cloud storage or external platforms. The structure stays concise so the work remains the focus."
+              text="This section brings together selected work that reflects how I approach visual storytelling, media production, and communication in practice."
             />
 
             <div className="mt-8 grid gap-4 lg:grid-cols-2">
@@ -1042,8 +1052,8 @@ function App() {
             <div>
               <SectionIntro
                 label="Contact"
-                title="Available for communication, media, and content-focused opportunities."
-                text="For roles, collaborations, or project conversations, the best entry point is direct email. The tone of the work stays thoughtful, steady, and audience-aware."
+                title="I’m available for communication, media, and content-focused opportunities."
+                text="For roles, collaborations, or project conversations, email is the best place to start. I bring a thoughtful, steady, and audience-aware approach to the work."
               />
             </div>
 
