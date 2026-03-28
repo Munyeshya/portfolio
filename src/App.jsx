@@ -318,7 +318,7 @@ function App() {
   const [certificatePage, setCertificatePage] = useState(1)
   const [certificatePages, setCertificatePages] = useState(0)
   const [previewWidth, setPreviewWidth] = useState(820)
-  const [certificateData, setCertificateData] = useState(null)
+  const [certificateBlobUrl, setCertificateBlobUrl] = useState('')
   const [certificateError, setCertificateError] = useState('')
   const [isCertificateLoading, setIsCertificateLoading] = useState(false)
 
@@ -350,18 +350,19 @@ function App() {
 
   useEffect(() => {
     if (!activeCertificate) {
-      setCertificateData(null)
+      setCertificateBlobUrl('')
       setCertificateError('')
       setIsCertificateLoading(false)
       return
     }
 
     let ignore = false
+    let objectUrl = ''
 
     const loadCertificate = async () => {
       setIsCertificateLoading(true)
       setCertificateError('')
-      setCertificateData(null)
+      setCertificateBlobUrl('')
 
       try {
         const response = await fetch(activeCertificate.file)
@@ -370,10 +371,15 @@ function App() {
           throw new Error(`Request failed with status ${response.status}`)
         }
 
-        const buffer = await response.arrayBuffer()
+        const blob = await response.blob()
+
+        if (!blob.size) {
+          throw new Error('The PDF file is empty, i.e. its size is zero bytes.')
+        }
 
         if (!ignore) {
-          setCertificateData(new Uint8Array(buffer))
+          objectUrl = URL.createObjectURL(blob)
+          setCertificateBlobUrl(objectUrl)
         }
       } catch (error) {
         if (!ignore) {
@@ -392,6 +398,9 @@ function App() {
 
     return () => {
       ignore = true
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl)
+      }
     }
   }, [activeCertificate])
 
@@ -850,9 +859,9 @@ function App() {
                   </div>
                 ) : null}
 
-                {certificateData ? (
+                {certificateBlobUrl ? (
                   <Document
-                    file={{ data: certificateData }}
+                    file={certificateBlobUrl}
                     onLoadSuccess={({ numPages }) => {
                       setCertificatePages(numPages)
                       setCertificatePage(1)
