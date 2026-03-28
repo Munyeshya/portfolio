@@ -718,7 +718,10 @@ function App() {
                   Communications Officer
                 </p>
                 <h1 className="mt-4 max-w-xl text-4xl font-semibold leading-tight tracking-[-0.05em] text-[var(--heading)] sm:text-5xl">
-                  I use visual storytelling to communicate with clarity, purpose, and confidence.
+                  <span className="hero-script mr-3 align-middle text-[var(--accent-strong)]">
+                    I,
+                  </span>
+                  use visual storytelling to communicate with clarity, purpose, and confidence.
                 </h1>
                 <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)] sm:text-[0.98rem]">
                   <span className="font-semibold text-[var(--heading)]">
