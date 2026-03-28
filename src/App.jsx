@@ -1,5 +1,10 @@
-import { useEffect, useState } from 'react'
-import { Viewer, Worker } from '@react-pdf-viewer/core'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  RotateDirection,
+  SpecialZoomLevel,
+  Viewer,
+  Worker,
+} from '@react-pdf-viewer/core'
 import '@react-pdf-viewer/core/lib/styles/index.css'
 
 const navItems = [
@@ -312,6 +317,17 @@ function App() {
   })
   const [activeCertificate, setActiveCertificate] = useState(null)
   const [certificateError, setCertificateError] = useState('')
+  const [viewerRotation, setViewerRotation] = useState(0)
+  const [viewerScale, setViewerScale] = useState(1)
+  const viewerApiRef = useRef(null)
+  const viewerScrollRef = useRef(null)
+  const dragStateRef = useRef({
+    isDragging: false,
+    startX: 0,
+    startY: 0,
+    scrollLeft: 0,
+    scrollTop: 0,
+  })
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -327,6 +343,83 @@ function App() {
     'WhatsApp Channel': 'whatsapp',
     LinkedIn: 'linkedin',
     'Twitter/X': 'twitter',
+  }
+  const viewerControlPlugin = useMemo(
+    () => ({
+      install: (pluginFunctions) => {
+        viewerApiRef.current = pluginFunctions
+      },
+      uninstall: () => {
+        viewerApiRef.current = null
+      },
+    }),
+    [],
+  )
+
+  const zoomTo = (nextScale) => {
+    if (!viewerApiRef.current) {
+      return
+    }
+
+    viewerApiRef.current.zoom(Math.min(2.5, Math.max(0.6, nextScale)))
+  }
+
+  const setOrientation = (orientation) => {
+    if (!viewerApiRef.current) {
+      return
+    }
+
+    const normalizedRotation = ((viewerRotation % 360) + 360) % 360
+    const isLandscape = normalizedRotation === 90 || normalizedRotation === 270
+
+    if (orientation === 'landscape' && !isLandscape) {
+      viewerApiRef.current.rotate(RotateDirection.Forward)
+    }
+
+    if (orientation === 'portrait' && isLandscape) {
+      viewerApiRef.current.rotate(RotateDirection.Forward)
+    }
+  }
+
+  const handleViewerPointerDown = (event) => {
+    const container = viewerScrollRef.current
+
+    if (!container || viewerScale <= 1) {
+      return
+    }
+
+    dragStateRef.current = {
+      isDragging: true,
+      startX: event.clientX,
+      startY: event.clientY,
+      scrollLeft: container.scrollLeft,
+      scrollTop: container.scrollTop,
+    }
+
+    container.style.cursor = 'grabbing'
+  }
+
+  const handleViewerPointerMove = (event) => {
+    const container = viewerScrollRef.current
+    const dragState = dragStateRef.current
+
+    if (!container || !dragState.isDragging) {
+      return
+    }
+
+    event.preventDefault()
+    container.scrollLeft = dragState.scrollLeft - (event.clientX - dragState.startX)
+    container.scrollTop = dragState.scrollTop - (event.clientY - dragState.startY)
+  }
+
+  const stopViewerDragging = () => {
+    const container = viewerScrollRef.current
+
+    dragStateRef.current.isDragging = false
+
+    if (container) {
+      container.style.cursor = viewerScale > 1 ? 'grab' : 'default'
+    }
   }
 
   return (
@@ -598,6 +691,8 @@ function App() {
                             type="button"
                             onClick={() => {
                               setCertificateError('')
+                              setViewerRotation(0)
+                              setViewerScale(1)
                               setActiveCertificate(item)
                             }}
                             className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-3 py-2 text-xs font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
@@ -759,8 +854,16 @@ function App() {
               </button>
             </div>
 
-            <div className="flex-1 bg-white">
-              <div className="h-full overflow-hidden bg-slate-200/70 p-2 sm:p-4">
+            <div className="min-h-0 flex-1 bg-white">
+              <div
+                ref={viewerScrollRef}
+                className="h-full overflow-auto bg-slate-200/70 p-2 sm:p-4"
+                onMouseDown={handleViewerPointerDown}
+                onMouseMove={handleViewerPointerMove}
+                onMouseLeave={stopViewerDragging}
+                onMouseUp={stopViewerDragging}
+                style={{ cursor: viewerScale > 1 ? 'grab' : 'default' }}
+              >
                 {certificateError ? (
                   <div className="flex h-full items-center justify-center">
                     <div className="max-w-md rounded-2xl border border-slate-300 bg-white p-5 text-center text-sm text-slate-700">
@@ -771,9 +874,17 @@ function App() {
                 ) : (
                   <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.4.120/build/pdf.worker.min.js">
                     <Viewer
+                      defaultScale={SpecialZoomLevel.PageFit}
                       fileUrl={activeCertificate.file}
+                      plugins={[viewerControlPlugin]}
                       onDocumentLoadFail={(error) => {
                         setCertificateError(error.message)
+                      }}
+                      onRotate={(event) => {
+                        setViewerRotation(event.rotation)
+                      }}
+                      onZoom={(event) => {
+                        setViewerScale(event.scale)
                       }}
                     />
                   </Worker>
@@ -781,7 +892,41 @@ function App() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[var(--line)] px-5 py-4 sm:px-6">
+            <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] bg-[var(--panel-strong)] px-5 py-4 sm:px-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setOrientation('portrait')}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                >
+                  Portrait
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOrientation('landscape')}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                >
+                  Landscape
+                </button>
+                <button
+                  type="button"
+                  onClick={() => zoomTo(viewerScale - 0.2)}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                >
+                  Zoom Out
+                </button>
+                <span className="min-w-16 text-center text-sm text-[var(--muted)]">
+                  {Math.round(viewerScale * 100)}%
+                </span>
+                <button
+                  type="button"
+                  onClick={() => zoomTo(viewerScale + 0.2)}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                >
+                  Zoom In
+                </button>
+              </div>
+
               <div className="flex flex-wrap justify-end gap-3">
               <button
                 type="button"
