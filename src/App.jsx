@@ -1243,7 +1243,7 @@ function App() {
                 ) : null}
               </div>
 
-              <div className="min-h-0 overflow-auto px-5 py-5 sm:px-6">
+              <div className="min-h-0 overflow-auto px-5 py-5 pb-24 sm:px-6">
                 <div className="space-y-4">
                   {videoItems.map((video, index) => (
                     <article
