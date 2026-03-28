@@ -1,5 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
-@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --bg: #f3ede7;
@@ -35,10 +38,6 @@
   --track: rgba(148, 160, 176, 0.12);
   --shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
   --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.2);
-}
-
-@theme {
-  --font-sans: 'Manrope', sans-serif;
 }
 
 html {

@@ -245,18 +245,16 @@ function SectionIntro({ label, title, text }) {
 }
 
 function App() {
-  const [theme, setTheme] = useState('light')
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') {
+      return 'light'
+    }
 
-  useEffect(() => {
-    const storedTheme = localStorage.getItem('theme')
-    const preferredDark =
-      window.matchMedia &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches
-    const initialTheme = storedTheme || (preferredDark ? 'dark' : 'light')
+    const storedTheme = window.localStorage.getItem('theme')
+    const preferredDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches
 
-    setTheme(initialTheme)
-    document.documentElement.dataset.theme = initialTheme
-  }, [])
+    return storedTheme || (preferredDark ? 'dark' : 'light')
+  })
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
