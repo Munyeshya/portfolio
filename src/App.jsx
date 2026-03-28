@@ -317,7 +317,6 @@ function App() {
   })
   const [activeCertificate, setActiveCertificate] = useState(null)
   const [certificateError, setCertificateError] = useState('')
-  const [viewerRotation, setViewerRotation] = useState(0)
   const [viewerScale, setViewerScale] = useState(1)
   const viewerApiRef = useRef(null)
   const viewerScrollRef = useRef(null)
@@ -364,21 +363,12 @@ function App() {
     viewerApiRef.current.zoom(Math.min(2.5, Math.max(0.6, nextScale)))
   }
 
-  const setOrientation = (orientation) => {
+  const rotateViewer = () => {
     if (!viewerApiRef.current) {
       return
     }
 
-    const normalizedRotation = ((viewerRotation % 360) + 360) % 360
-    const isLandscape = normalizedRotation === 90 || normalizedRotation === 270
-
-    if (orientation === 'landscape' && !isLandscape) {
-      viewerApiRef.current.rotate(RotateDirection.Forward)
-    }
-
-    if (orientation === 'portrait' && isLandscape) {
-      viewerApiRef.current.rotate(RotateDirection.Forward)
-    }
+    viewerApiRef.current.rotate(RotateDirection.Forward)
   }
 
   const handleViewerPointerDown = (event) => {
@@ -691,7 +681,6 @@ function App() {
                             type="button"
                             onClick={() => {
                               setCertificateError('')
-                              setViewerRotation(0)
                               setViewerScale(1)
                               setActiveCertificate(item)
                             }}
@@ -880,9 +869,6 @@ function App() {
                       onDocumentLoadFail={(error) => {
                         setCertificateError(error.message)
                       }}
-                      onRotate={(event) => {
-                        setViewerRotation(event.rotation)
-                      }}
                       onZoom={(event) => {
                         setViewerScale(event.scale)
                       }}
@@ -896,17 +882,10 @@ function App() {
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setOrientation('portrait')}
+                  onClick={rotateViewer}
                   className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
                 >
-                  Portrait
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setOrientation('landscape')}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
-                >
-                  Landscape
+                  Rotate
                 </button>
                 <button
                   type="button"
