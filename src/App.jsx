@@ -377,7 +377,6 @@ function App() {
       ...video,
       id: `${video.platform}-${index}`,
       title: 'Loading video...',
-      description: '',
       status: 'idle',
     })),
   )
@@ -420,19 +419,21 @@ function App() {
           return {
             ...video,
             id: `${video.platform}-${index}`,
-            title: data.title || `Directed video ${index + 1}`,
-            description:
-              data.description ||
-              `Directed ${video.platform.toLowerCase()} piece. Public metadata for these platforms typically exposes title and provider information, but not a full description without platform API access.`,
+            title:
+              data.title ||
+              (video.platform === 'Instagram Reel'
+                ? 'Instagram reel title unavailable from public metadata'
+                : `Directed video ${index + 1}`),
             status: 'ready',
           }
         } catch {
           return {
             ...video,
             id: `${video.platform}-${index}`,
-            title: `Directed video ${index + 1}`,
-            description:
-              'Metadata could not be fetched automatically for this link. The video is still available through the direct link.',
+            title:
+              video.platform === 'Instagram Reel'
+                ? 'Instagram first comment unavailable without platform access'
+                : `Directed video ${index + 1}`,
             status: 'error',
           }
         }
@@ -450,7 +451,6 @@ function App() {
         ...video,
         id: `${video.platform}-${index}`,
         title: 'Loading video...',
-        description: '',
         status: 'loading',
       })),
     )
@@ -1131,11 +1131,6 @@ function App() {
                     <h4 className="mt-2 text-base font-semibold text-[var(--heading)]">
                       {activeVideo.title}
                     </h4>
-                    <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                      {activeVideo.status === 'loading'
-                        ? 'Fetching video metadata...'
-                        : activeVideo.description}
-                    </p>
                   </div>
                 ) : null}
               </div>
@@ -1161,10 +1156,8 @@ function App() {
                           </h4>
                         </div>
 
-                        <p className="min-h-[5.5rem] text-sm leading-7 text-[var(--muted)]">
-                          {video.status === 'loading'
-                            ? 'Fetching video metadata...'
-                            : video.description}
+                        <p className="text-sm text-[var(--muted)]">
+                          {video.status === 'loading' ? 'Fetching title...' : video.platform}
                         </p>
                       </div>
 
