@@ -163,6 +163,25 @@ const directedVideos = [
   },
 ]
 
+const getVideoEmbedUrl = (url, platform) => {
+  if (platform === 'YouTube') {
+    const shortMatch = url.match(/youtu\.be\/([^?]+)/)
+    const longMatch = url.match(/[?&]v=([^&]+)/)
+    const videoId = shortMatch?.[1] || longMatch?.[1]
+
+    if (videoId) {
+      return `https://www.youtube-nocookie.com/embed/${videoId}`
+    }
+  }
+
+  if (platform === 'Instagram Reel') {
+    const cleanUrl = url.split('?')[0]
+    return `${cleanUrl}embed`
+  }
+
+  return ''
+}
+
 const quickFacts = [
   'Kigali, Rwanda',
   'English, Kinyarwanda',
@@ -362,6 +381,7 @@ function App() {
       status: 'idle',
     })),
   )
+  const [activeVideoId, setActiveVideoId] = useState('')
   const [viewerScale, setViewerScale] = useState(1)
   const viewerApiRef = useRef(null)
   const viewerScrollRef = useRef(null)
@@ -442,6 +462,16 @@ function App() {
     }
   }, [isVideoModalOpen])
 
+  useEffect(() => {
+    if (!isVideoModalOpen) {
+      setActiveVideoId('')
+      return
+    }
+
+    const firstVideoId = `${directedVideos[0].platform}-0`
+    setActiveVideoId(firstVideoId)
+  }, [isVideoModalOpen])
+
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))
   }
@@ -452,6 +482,10 @@ function App() {
     LinkedIn: 'linkedin',
     'Twitter/X': 'twitter',
   }
+  const activeVideo = videoItems.find((video) => video.id === activeVideoId) || videoItems[0]
+  const activeVideoEmbedUrl = activeVideo
+    ? getVideoEmbedUrl(activeVideo.url, activeVideo.platform)
+    : ''
   const viewerControlPlugin = useMemo(
     () => ({
       install: (pluginFunctions) => {
@@ -1049,7 +1083,7 @@ function App() {
 
       {isVideoModalOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm sm:p-6">
-          <div className="flex h-[min(86vh,760px)] w-full max-w-4xl flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-[var(--panel-strong)] shadow-[var(--shadow)]">
+          <div className="flex h-[min(88vh,820px)] w-full max-w-6xl flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-[var(--panel-strong)] shadow-[var(--shadow)]">
             <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4 sm:px-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
@@ -1069,14 +1103,55 @@ function App() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-auto px-5 py-5 sm:px-6">
-              <div className="space-y-4">
+            <div className="grid min-h-0 flex-1 gap-0 lg:grid-cols-[1.2fr_0.8fr]">
+              <div className="border-b border-[var(--line)] p-4 sm:p-5 lg:border-b-0 lg:border-r">
+                <div className="overflow-hidden rounded-[1.25rem] border border-[var(--line)] bg-slate-950">
+                  <div className="aspect-video w-full">
+                    {activeVideoEmbedUrl ? (
+                      <iframe
+                        src={activeVideoEmbedUrl}
+                        title={activeVideo?.title || 'Directed video'}
+                        className="h-full w-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowFullScreen
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center px-6 text-center text-sm text-slate-300">
+                        In-app embed is not available for this video. Use the direct link in the list.
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {activeVideo ? (
+                  <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4">
+                    <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
+                      {activeVideo.platform}
+                    </p>
+                    <h4 className="mt-2 text-base font-semibold text-[var(--heading)]">
+                      {activeVideo.title}
+                    </h4>
+                    <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                      {activeVideo.status === 'loading'
+                        ? 'Fetching video metadata...'
+                        : activeVideo.description}
+                    </p>
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="min-h-0 overflow-auto px-5 py-5 sm:px-6">
+                <div className="space-y-4">
                 {videoItems.map((video, index) => (
                   <article
                     key={video.id}
-                    className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4 sm:p-5"
+                    className={`flex h-full flex-col rounded-2xl border p-4 transition sm:p-5 ${
+                      video.id === activeVideoId
+                        ? 'border-[var(--accent)] bg-[var(--panel)]'
+                        : 'border-[var(--line)] bg-[var(--panel)]'
+                    }`}
                   >
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex flex-col gap-4">
                       <div>
                         <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
                           {video.platform}
@@ -1085,24 +1160,58 @@ function App() {
                           {video.title || `Directed video ${index + 1}`}
                         </h4>
                       </div>
+
+                    <p className="min-h-[5.5rem] text-sm leading-7 text-[var(--muted)]">
+                      {video.status === 'loading'
+                        ? 'Fetching video metadata...'
+                        : video.description}
+                    </p>
+
+                    <div className="mt-auto flex flex-col gap-2 pt-4 sm:flex-row">
+                      <button
+                        type="button"
+                        onClick={() => setActiveVideoId(video.id)}
+                        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                      >
+                        View here
+                        <Icon name="arrow" />
+                      </button>
                       <a
                         href={video.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
                       >
                         Open video
                         <Icon name="arrow" />
                       </a>
                     </div>
-
-                    <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-                      {video.status === 'loading'
-                        ? 'Fetching video metadata...'
-                        : video.description}
-                    </p>
                   </article>
                 ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-[var(--line)] px-5 py-4 sm:px-6">
+              <div className="flex flex-wrap justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setIsVideoModalOpen(false)}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                >
+                  Close
+                </button>
+                {activeVideo ? (
+                  <a
+                    href={activeVideo.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                  >
+                    Open video
+                    <Icon name="arrow" />
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
