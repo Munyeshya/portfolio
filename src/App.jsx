@@ -41,7 +41,7 @@ const highlightCards = [
 
 const strengths = [
   { label: 'Content strategy', value: '92%' },
-  { label: 'Video & editing', value: '90%' },
+  { label: 'Video direction', value: '90%' },
   { label: 'Photography', value: '88%' },
   { label: 'Graphic design', value: '84%' },
   { label: 'Social media management', value: '89%' },
@@ -1057,7 +1057,7 @@ function App() {
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <a
                 href="mailto:alexissndayishimiyee@gmail.com"
                 className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5 transition hover:border-[var(--accent)]"
@@ -1084,6 +1084,21 @@ function App() {
                   Phone
                 </p>
                 <p className="mt-2 text-sm text-[var(--heading)]">+250 788 290 692</p>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/alexis-ndayishimiye-066191313?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5 transition hover:border-[var(--accent)]"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                  <Icon name="linkedin" />
+                </div>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                  LinkedIn
+                </p>
+                <p className="mt-2 text-sm text-[var(--heading)]">View profile</p>
               </a>
             </div>
           </section>
