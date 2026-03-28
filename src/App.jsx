@@ -112,7 +112,7 @@ const workSamples = [
     title: 'Campaign Video Direction',
     type: 'Video production',
     summary: 'Strategic video direction and editing for campaigns, events, and institutional storytelling.',
-    href: '',
+    action: 'videos',
   },
   {
     title: 'Student Storytelling Series',
@@ -125,6 +125,41 @@ const workSamples = [
     type: 'Reels, TikTok, LinkedIn',
     summary: 'Fast, platform-aware content designed for reach, retention, and consistent brand presence.',
     href: '',
+  },
+]
+
+const directedVideos = [
+  {
+    url: 'https://www.instagram.com/reel/DJJRKRttAfm/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
+    platform: 'Instagram Reel',
+  },
+  {
+    url: 'https://youtu.be/UfF58Z97ws0',
+    platform: 'YouTube',
+  },
+  {
+    url: 'https://youtu.be/MJa2rCWtoo0',
+    platform: 'YouTube',
+  },
+  {
+    url: 'https://youtu.be/JgxMrGE63hg',
+    platform: 'YouTube',
+  },
+  {
+    url: 'https://youtu.be/ecIK0ITSwHw',
+    platform: 'YouTube',
+  },
+  {
+    url: 'https://youtu.be/JEHNjvY4kQ0',
+    platform: 'YouTube',
+  },
+  {
+    url: 'https://youtu.be/BMQZDBOajAE',
+    platform: 'YouTube',
+  },
+  {
+    url: 'https://youtu.be/DRfNTGY6hAA',
+    platform: 'YouTube',
   },
 ]
 
@@ -317,6 +352,16 @@ function App() {
   })
   const [activeCertificate, setActiveCertificate] = useState(null)
   const [certificateError, setCertificateError] = useState('')
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false)
+  const [videoItems, setVideoItems] = useState(
+    directedVideos.map((video, index) => ({
+      ...video,
+      id: `${video.platform}-${index}`,
+      title: 'Loading video...',
+      description: '',
+      status: 'idle',
+    })),
+  )
   const [viewerScale, setViewerScale] = useState(1)
   const viewerApiRef = useRef(null)
   const viewerScrollRef = useRef(null)
@@ -332,6 +377,70 @@ function App() {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    if (!isVideoModalOpen) {
+      return
+    }
+
+    let ignore = false
+
+    const loadVideoMetadata = async () => {
+      const requests = directedVideos.map(async (video, index) => {
+        try {
+          const endpoint = `https://noembed.com/embed?url=${encodeURIComponent(video.url)}`
+          const response = await fetch(endpoint)
+
+          if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`)
+          }
+
+          const data = await response.json()
+
+          return {
+            ...video,
+            id: `${video.platform}-${index}`,
+            title: data.title || `Directed video ${index + 1}`,
+            description:
+              data.description ||
+              `Directed ${video.platform.toLowerCase()} piece. Public metadata for these platforms typically exposes title and provider information, but not a full description without platform API access.`,
+            status: 'ready',
+          }
+        } catch {
+          return {
+            ...video,
+            id: `${video.platform}-${index}`,
+            title: `Directed video ${index + 1}`,
+            description:
+              'Metadata could not be fetched automatically for this link. The video is still available through the direct link.',
+            status: 'error',
+          }
+        }
+      })
+
+      const results = await Promise.all(requests)
+
+      if (!ignore) {
+        setVideoItems(results)
+      }
+    }
+
+    setVideoItems(
+      directedVideos.map((video, index) => ({
+        ...video,
+        id: `${video.platform}-${index}`,
+        title: 'Loading video...',
+        description: '',
+        status: 'loading',
+      })),
+    )
+
+    loadVideoMetadata()
+
+    return () => {
+      ignore = true
+    }
+  }, [isVideoModalOpen])
 
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))
@@ -766,6 +875,15 @@ function App() {
                       Open project
                       <Icon name="arrow" />
                     </a>
+                  ) : item.action === 'videos' ? (
+                    <button
+                      type="button"
+                      onClick={() => setIsVideoModalOpen(true)}
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[var(--heading)]"
+                    >
+                      View directed videos
+                      <Icon name="arrow" />
+                    </button>
                   ) : (
                     <p className="mt-5 text-sm text-[var(--muted)]">
                       Portfolio link can be added here.
@@ -923,6 +1041,68 @@ function App() {
                 Open PDF
                 <Icon name="arrow" />
               </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {isVideoModalOpen ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm sm:p-6">
+          <div className="flex h-[min(86vh,760px)] w-full max-w-4xl flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-[var(--panel-strong)] shadow-[var(--shadow)]">
+            <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4 sm:px-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                  Video Direction
+                </p>
+                <h3 className="mt-1 text-base font-semibold text-[var(--heading)]">
+                  Directed Video List
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsVideoModalOpen(false)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-[var(--heading)] transition hover:border-[var(--accent)]"
+                aria-label="Close directed videos modal"
+              >
+                <Icon name="close" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-auto px-5 py-5 sm:px-6">
+              <div className="space-y-4">
+                {videoItems.map((video, index) => (
+                  <article
+                    key={video.id}
+                    className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4 sm:p-5"
+                  >
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div>
+                        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
+                          {video.platform}
+                        </p>
+                        <h4 className="mt-2 text-base font-semibold text-[var(--heading)]">
+                          {video.title || `Directed video ${index + 1}`}
+                        </h4>
+                      </div>
+                      <a
+                        href={video.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                      >
+                        Open video
+                        <Icon name="arrow" />
+                      </a>
+                    </div>
+
+                    <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+                      {video.status === 'loading'
+                        ? 'Fetching video metadata...'
+                        : video.description}
+                    </p>
+                  </article>
+                ))}
               </div>
             </div>
           </div>
