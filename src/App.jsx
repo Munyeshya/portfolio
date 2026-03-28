@@ -21,8 +21,9 @@ const highlightCards = [
   },
   {
     title: 'Social Media',
-    text: 'Builds consistent content flows across Instagram, TikTok, and LinkedIn with audience-aware execution.',
+    text: 'Builds consistent content flows across Instagram, TikTok, LinkedIn, and Twitter/X with audience-aware execution.',
     icon: 'share',
+    platforms: ['Instagram', 'TikTok', 'LinkedIn', 'Twitter/X'],
   },
   {
     title: 'Event Communication',
@@ -90,10 +91,12 @@ const credentials = [
   {
     title: 'Professional Scrum Master I',
     meta: 'Scrum.org certification',
+    file: '/Professional-Scrum-Master-I.pdf',
   },
   {
     title: 'ICDL',
     meta: 'Digital productivity certification',
+    file: '/ICDL.pdf',
   },
 ]
 
@@ -213,6 +216,49 @@ function Icon({ name, className = 'h-4 w-4' }) {
     )
   }
 
+  if (name === 'close') {
+    return (
+      <svg {...common}>
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    )
+  }
+
+  if (name === 'instagram') {
+    return (
+      <svg {...common}>
+        <rect x="4.5" y="4.5" width="15" height="15" rx="4" />
+        <circle cx="12" cy="12" r="3.4" />
+        <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  }
+
+  if (name === 'tiktok') {
+    return (
+      <svg {...common}>
+        <path d="M14 5.5c1 1.5 2.2 2.4 4 2.6v2.3a6.8 6.8 0 0 1-4-1.4v5a4.1 4.1 0 1 1-4.1-4.1c0.4 0 0.7 0 1.1 0.1v2.4a2.2 2.2 0 1 0 1.1 1.9V4.5H14v1Z" />
+      </svg>
+    )
+  }
+
+  if (name === 'linkedin') {
+    return (
+      <svg {...common}>
+        <path d="M7.5 9.5V18M7.5 6.8v0.2M11.5 18v-4.8c0-1.7 0.9-2.7 2.3-2.7 1.3 0 2.2 0.9 2.2 2.7V18M11.5 11v-1.5H16V11" />
+        <rect x="4.5" y="4.5" width="15" height="15" rx="2.5" />
+      </svg>
+    )
+  }
+
+  if (name === 'twitter') {
+    return (
+      <svg {...common}>
+        <path d="m6 5.5 12 13M18 5.5l-4.7 5.1M10.7 13.4 6 18.5" />
+      </svg>
+    )
+  }
+
   if (name === 'phone') {
     return (
       <svg {...common}>
@@ -253,6 +299,7 @@ function App() {
     const storedTheme = window.localStorage.getItem('theme')
     return storedTheme || 'dark'
   })
+  const [activeCertificate, setActiveCertificate] = useState(null)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -261,6 +308,13 @@ function App() {
 
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))
+  }
+
+  const platformIcons = {
+    Instagram: 'instagram',
+    TikTok: 'tiktok',
+    LinkedIn: 'linkedin',
+    'Twitter/X': 'twitter',
   }
 
   return (
@@ -370,7 +424,7 @@ function App() {
                 <img
                   src="/profile.jpeg"
                   alt="Portrait of Alexis Ndayishimiye"
-                  className="h-auto max-h-[410px] w-full object-contain object-bottom"
+                  className="h-auto max-h-[410px] w-full rounded-t-[2.8rem] object-contain object-bottom"
                 />
               </div>
             </div>
@@ -402,6 +456,19 @@ function App() {
                     <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
                       {item.text}
                     </p>
+                    {item.platforms ? (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {item.platforms.map((platform) => (
+                          <span
+                            key={platform}
+                            className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-3 py-1 text-[0.72rem] text-[var(--muted)]"
+                          >
+                            <Icon name={platformIcons[platform]} className="h-3.5 w-3.5" />
+                            {platform}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
                   </article>
                 ))}
               </div>
@@ -514,6 +581,24 @@ function App() {
                           {item.title}
                         </h3>
                         <p className="mt-1 text-sm text-[var(--muted)]">{item.meta}</p>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setActiveCertificate(item)}
+                            className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-3 py-2 text-xs font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                          >
+                            <Icon name="arrow" className="h-3.5 w-3.5" />
+                            View
+                          </button>
+                          <a
+                            href={item.file}
+                            download
+                            className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-3 py-2 text-xs font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+                          >
+                            <Icon name="download" className="h-3.5 w-3.5" />
+                            Download
+                          </a>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -636,6 +721,58 @@ function App() {
           </section>
         </main>
       </div>
+
+      {activeCertificate ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm sm:p-6">
+          <div className="flex h-[min(88vh,760px)] w-full max-w-4xl flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-[var(--panel-strong)] shadow-[var(--shadow)]">
+            <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4 sm:px-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                  Certificate Preview
+                </p>
+                <h3 className="mt-1 text-base font-semibold text-[var(--heading)]">
+                  {activeCertificate.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveCertificate(null)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-[var(--heading)] transition hover:border-[var(--accent)]"
+                aria-label="Close certificate preview"
+              >
+                <Icon name="close" />
+              </button>
+            </div>
+
+            <div className="flex-1 bg-white">
+              <iframe
+                src={activeCertificate.file}
+                title={activeCertificate.title}
+                className="h-full w-full"
+              />
+            </div>
+
+            <div className="flex flex-wrap justify-end gap-3 border-t border-[var(--line)] px-5 py-4 sm:px-6">
+              <button
+                type="button"
+                onClick={() => setActiveCertificate(null)}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
+              >
+                Close
+              </button>
+              <a
+                href={activeCertificate.file}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white"
+              >
+                Open PDF
+                <Icon name="arrow" />
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   )
 }
