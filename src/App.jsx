@@ -1065,10 +1065,10 @@ function App() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
                   <Icon name="mail" />
                 </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                <p className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--accent-strong)]">
                   Email
                 </p>
-                <p className="text-sm text-[var(--heading)]">
+                <p className="break-all text-[0.78rem] leading-5 text-[var(--heading)] lg:text-[0.7rem] xl:text-[0.78rem]">
                   alexissndayishimiyee@gmail.com
                 </p>
               </a>
@@ -1080,10 +1080,12 @@ function App() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
                   <Icon name="phone" />
                 </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                <p className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--accent-strong)]">
                   Phone
                 </p>
-                <p className="mt-2 text-sm text-[var(--heading)]">+250 788 290 692</p>
+                <p className="mt-2 text-[0.78rem] leading-5 text-[var(--heading)] lg:text-[0.7rem] xl:text-[0.78rem]">
+                  +250 788 290 692
+                </p>
               </a>
 
               <a
@@ -1095,10 +1097,12 @@ function App() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
                   <Icon name="linkedin" />
                 </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                <p className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--accent-strong)]">
                   LinkedIn
                 </p>
-                <p className="mt-2 text-sm text-[var(--heading)]">alexis-ndayishimiye-066191313</p>
+                <p className="mt-2 break-all text-[0.78rem] leading-5 text-[var(--heading)] lg:text-[0.7rem] xl:text-[0.78rem]">
+                  alexis-ndayishimiye-066191313
+                </p>
               </a>
             </div>
           </section>
