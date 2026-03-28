@@ -1059,8 +1059,8 @@ function App() {
 
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5 sm:p-6">
               <ol className="space-y-4">
-                <li className="flex items-start gap-3 text-sm text-[var(--heading)]">
-                  <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                <li className="flex items-center gap-3 text-sm text-[var(--heading)]">
+                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
                     <Icon name="mail" className="h-4 w-4" />
                   </span>
                   <a
@@ -1070,8 +1070,8 @@ function App() {
                     alexissndayishimiyee@gmail.com
                   </a>
                 </li>
-                <li className="flex items-start gap-3 text-sm text-[var(--heading)]">
-                  <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                <li className="flex items-center gap-3 text-sm text-[var(--heading)]">
+                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
                     <Icon name="phone" className="h-4 w-4" />
                   </span>
                   <a
@@ -1081,8 +1081,8 @@ function App() {
                     +250 788 290 692
                   </a>
                 </li>
-                <li className="flex items-start gap-3 text-sm text-[var(--heading)]">
-                  <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                <li className="flex items-center gap-3 text-sm text-[var(--heading)]">
+                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
                     <Icon name="linkedin" className="h-4 w-4" />
                   </span>
                   <a
