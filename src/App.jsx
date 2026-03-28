@@ -1057,53 +1057,44 @@ function App() {
               />
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              <a
-                href="mailto:alexissndayishimiyee@gmail.com"
-                className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5 transition hover:border-[var(--accent)]"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
-                  <Icon name="mail" />
-                </div>
-                <p className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--accent-strong)]">
-                  Email
-                </p>
-                <p className="break-all text-[0.78rem] leading-5 text-[var(--heading)] lg:text-[0.7rem] xl:text-[0.78rem]">
-                  alexissndayishimiyee@gmail.com
-                </p>
-              </a>
-
-              <a
-                href="tel:+250788290692"
-                className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5 transition hover:border-[var(--accent)]"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
-                  <Icon name="phone" />
-                </div>
-                <p className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--accent-strong)]">
-                  Phone
-                </p>
-                <p className="mt-2 text-[0.78rem] leading-5 text-[var(--heading)] lg:text-[0.7rem] xl:text-[0.78rem]">
-                  +250 788 290 692
-                </p>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/alexis-ndayishimiye-066191313?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5 transition hover:border-[var(--accent)] md:col-span-2 xl:col-span-1"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
-                  <Icon name="linkedin" />
-                </div>
-                <p className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--accent-strong)]">
-                  LinkedIn
-                </p>
-                <p className="mt-2 break-all text-[0.78rem] leading-5 text-[var(--heading)] lg:text-[0.7rem] xl:text-[0.78rem]">
-                  alexis-ndayishimiye-066191313
-                </p>
-              </a>
+            <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5 sm:p-6">
+              <ol className="space-y-4">
+                <li className="flex items-start gap-3 text-sm text-[var(--heading)]">
+                  <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                    <Icon name="mail" className="h-4 w-4" />
+                  </span>
+                  <a
+                    href="mailto:alexissndayishimiyee@gmail.com"
+                    className="break-all text-[0.82rem] leading-6 transition hover:text-[var(--accent-strong)]"
+                  >
+                    alexissndayishimiyee@gmail.com
+                  </a>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-[var(--heading)]">
+                  <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                    <Icon name="phone" className="h-4 w-4" />
+                  </span>
+                  <a
+                    href="tel:+250788290692"
+                    className="text-[0.82rem] leading-6 transition hover:text-[var(--accent-strong)]"
+                  >
+                    +250 788 290 692
+                  </a>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-[var(--heading)]">
+                  <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                    <Icon name="linkedin" className="h-4 w-4" />
+                  </span>
+                  <a
+                    href="https://www.linkedin.com/in/alexis-ndayishimiye-066191313?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="break-all text-[0.82rem] leading-6 transition hover:text-[var(--accent-strong)]"
+                  >
+                    Alexis NDAYISHIMIYE
+                  </a>
+                </li>
+              </ol>
             </div>
           </section>
         </main>
