@@ -247,13 +247,11 @@ function SectionIntro({ label, title, text }) {
 function App() {
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') {
-      return 'light'
+      return 'dark'
     }
 
     const storedTheme = window.localStorage.getItem('theme')
-    const preferredDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches
-
-    return storedTheme || (preferredDark ? 'dark' : 'light')
+    return storedTheme || 'dark'
   })
 
   useEffect(() => {
@@ -269,13 +267,13 @@ function App() {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-5 sm:px-6 lg:px-8">
         <header className="sticky top-4 z-30 mb-6">
-          <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-[var(--line)] bg-[color:var(--panel-strong)]/85 px-4 py-3 shadow-[var(--shadow)] backdrop-blur">
-            <a
-              href="#home"
-              className="text-sm font-semibold tracking-[0.22em] text-[var(--heading)] uppercase"
-            >
-              Alexis
-            </a>
+              <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-[var(--line)] bg-[color:var(--panel-strong)]/85 px-4 py-3 shadow-[var(--shadow)] backdrop-blur">
+                <a
+                  href="#home"
+                  className="ml-2 text-sm font-semibold tracking-[0.22em] text-[var(--heading)] uppercase sm:ml-3"
+                >
+                  Alexis
+                </a>
 
             <nav className="hidden items-center gap-6 lg:flex">
               {navItems.map((item) => (
@@ -304,10 +302,10 @@ function App() {
         <main className="space-y-6">
           <section
             id="home"
-            className="hero-grid overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--panel-strong)] shadow-[var(--shadow)]"
+            className="hero-grid scroll-mt-28 overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--panel-strong)] shadow-[var(--shadow)]"
           >
-            <div className="relative flex flex-col justify-between gap-8 px-6 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
-              <div className="absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_top_left,_rgba(193,109,74,0.22),_transparent_60%)]" />
+            <div className="relative flex flex-col justify-between gap-6 px-6 py-7 sm:px-8 sm:py-8 lg:px-10 lg:py-9">
+              <div className="absolute inset-x-0 top-0 h-32 bg-[radial-gradient(circle_at_top_left,_rgba(193,109,74,0.22),_transparent_60%)]" />
               <div className="relative flex flex-wrap items-center gap-3">
                 <span className="rounded-full border border-[var(--line)] bg-[var(--panel)] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[var(--accent-strong)]">
                   Communications Portfolio
@@ -325,7 +323,10 @@ function App() {
                   Calm, strategic communication built through strong visual storytelling.
                 </h1>
                 <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)] sm:text-[0.98rem]">
-                  Alexis Ndayishimiye combines content production, social media execution,
+                  <span className="font-semibold text-[var(--heading)]">
+                    Alexis NDAYISHIMIYE
+                  </span>{' '}
+                  combines content production, social media execution,
                   event coordination, and project discipline to help institutions communicate
                   with clarity and credibility.
                 </p>
@@ -361,22 +362,24 @@ function App() {
               </div>
             </div>
 
-            <div className="relative flex min-h-[420px] items-end justify-center overflow-hidden px-6 pt-8 sm:px-10 lg:px-0">
+            <div className="relative flex min-h-[360px] items-end justify-center overflow-hidden px-6 pt-6 sm:px-10 lg:px-0">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(193,109,74,0.18),_transparent_52%),linear-gradient(180deg,transparent,rgba(13,17,26,0.06))]" />
-              <div className="absolute bottom-6 h-[78%] w-[78%] rounded-full bg-[var(--hero-halo)] blur-3xl" />
-              <div className="absolute bottom-0 h-[76%] w-[82%] rounded-t-[50%] border border-[var(--line)] bg-[var(--hero-card)]" />
-              <img
-                src="/profile.jpeg"
-                alt="Portrait of Alexis Ndayishimiye"
-                className="relative z-10 h-auto max-h-[480px] w-full max-w-md object-contain"
-              />
+              <div className="absolute bottom-5 h-[74%] w-[76%] rounded-full bg-[var(--hero-halo)] blur-3xl" />
+              <div className="absolute bottom-0 h-[74%] w-[82%] rounded-t-[2.8rem] border border-[var(--line)] bg-[var(--hero-card)]" />
+              <div className="relative z-10 flex w-full max-w-md items-end justify-center overflow-hidden rounded-t-[2.8rem]">
+                <img
+                  src="/profile.jpeg"
+                  alt="Portrait of Alexis Ndayishimiye"
+                  className="h-auto max-h-[410px] w-full object-contain object-bottom"
+                />
+              </div>
             </div>
           </section>
 
           <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
             <div
               id="about"
-              className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8"
+              className="scroll-mt-28 rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8"
             >
               <SectionIntro
                 label="About"
@@ -442,7 +445,7 @@ function App() {
 
           <section
             id="experience"
-            className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8"
+            className="scroll-mt-28 rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8"
           >
             <SectionIntro
               label="Resume"
@@ -545,7 +548,7 @@ function App() {
 
           <section
             id="work"
-            className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8"
+            className="scroll-mt-28 rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8"
           >
             <SectionIntro
               label="Portfolio"
@@ -591,7 +594,7 @@ function App() {
 
           <section
             id="contact"
-            className="grid gap-6 rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8 lg:grid-cols-[1fr_0.9fr]"
+            className="grid scroll-mt-28 gap-6 rounded-[1.75rem] border border-[var(--line)] bg-[var(--panel)] p-6 shadow-[var(--shadow-soft)] sm:p-8 lg:grid-cols-[1fr_0.9fr]"
           >
             <div>
               <SectionIntro
