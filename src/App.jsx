@@ -413,6 +413,7 @@ function App() {
     })),
   )
   const [activePhotoId, setActivePhotoId] = useState('')
+  const [activePhotoSlide, setActivePhotoSlide] = useState(0)
   const [viewerScale, setViewerScale] = useState(1)
   const viewerApiRef = useRef(null)
   const viewerScrollRef = useRef(null)
@@ -562,6 +563,7 @@ function App() {
     )
 
     setActivePhotoId(`${photoAlbums[0].platform}-0`)
+    setActivePhotoSlide(0)
     loadAlbumMetadata()
 
     return () => {
@@ -584,6 +586,11 @@ function App() {
     ? getVideoEmbedUrl(activeVideo.url, activeVideo.platform)
     : ''
   const activePhoto = photoItems.find((album) => album.id === activePhotoId) || photoItems[0]
+  const albumSlides = photoItems.filter((album) => album.featureImage)
+  const activeSlide =
+    albumSlides.length > 0
+      ? albumSlides[Math.min(activePhotoSlide, albumSlides.length - 1)]
+      : activePhoto
   const viewerControlPlugin = useMemo(
     () => ({
       install: (pluginFunctions) => {
@@ -1345,10 +1352,10 @@ function App() {
               <div className="border-b border-[var(--line)] p-4 sm:p-5 lg:border-b-0 lg:border-r">
                 <div className="overflow-hidden rounded-[1.25rem] border border-[var(--line)] bg-[var(--panel)]">
                   <div className="aspect-[4/3] w-full bg-slate-200/60">
-                    {activePhoto?.featureImage ? (
+                    {activeSlide?.featureImage ? (
                       <img
-                        src={activePhoto.featureImage}
-                        alt={activePhoto.title}
+                        src={activeSlide.featureImage}
+                        alt={activeSlide.title}
                         className="h-full w-full object-cover"
                       />
                     ) : (
@@ -1361,11 +1368,41 @@ function App() {
 
                 {activePhoto ? (
                   <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4">
-                    <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
-                      {activePhoto.platform}
-                    </p>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
+                        {activeSlide?.platform || activePhoto.platform}
+                      </p>
+                      {albumSlides.length > 1 ? (
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setActivePhotoSlide((current) =>
+                                current === 0 ? albumSlides.length - 1 : current - 1,
+                              )
+                            }
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] text-[var(--heading)] transition hover:border-[var(--accent)]"
+                            aria-label="Previous album image"
+                          >
+                            <Icon name="arrow" className="h-4 w-4 rotate-180" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setActivePhotoSlide((current) =>
+                                current === albumSlides.length - 1 ? 0 : current + 1,
+                              )
+                            }
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] text-[var(--heading)] transition hover:border-[var(--accent)]"
+                            aria-label="Next album image"
+                          >
+                            <Icon name="arrow" className="h-4 w-4" />
+                          </button>
+                        </div>
+                      ) : null}
+                    </div>
                     <h4 className="mt-2 text-base font-semibold text-[var(--heading)]">
-                      {activePhoto.title}
+                      {activeSlide?.title || activePhoto.title}
                     </h4>
                   </div>
                 ) : null}
@@ -1376,11 +1413,18 @@ function App() {
                   {photoItems.map((album, index) => (
                     <article
                       key={album.id}
+                      onClick={() => {
+                        setActivePhotoId(album.id)
+                        const slideIndex = albumSlides.findIndex((item) => item.id === album.id)
+                        if (slideIndex >= 0) {
+                          setActivePhotoSlide(slideIndex)
+                        }
+                      }}
                       className={`flex h-full flex-col rounded-2xl border p-4 transition sm:p-5 ${
                         album.id === activePhotoId
                           ? 'border-[var(--accent)] bg-[var(--panel)]'
                           : 'border-[var(--line)] bg-[var(--panel)]'
-                      }`}
+                      } cursor-pointer`}
                     >
                       <div className="flex flex-col gap-4">
                         <div>
@@ -1398,18 +1442,11 @@ function App() {
                       </div>
 
                       <div className="mt-auto flex flex-col gap-2 pt-4 sm:flex-row">
-                        <button
-                          type="button"
-                          onClick={() => setActivePhotoId(album.id)}
-                          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
-                        >
-                          View here
-                          <Icon name="arrow" />
-                        </button>
                         <a
                           href={album.url}
                           target="_blank"
                           rel="noreferrer"
+                          onClick={(event) => event.stopPropagation()}
                           className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
                         >
                           Open album
