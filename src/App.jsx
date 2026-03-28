@@ -586,7 +586,7 @@ function App() {
     ? getVideoEmbedUrl(activeVideo.url, activeVideo.platform)
     : ''
   const activePhoto = photoItems.find((album) => album.id === activePhotoId) || photoItems[0]
-  const albumSlides = photoItems.filter((album) => album.featureImage)
+  const albumSlides = activePhoto?.featureImage ? [activePhoto] : []
   const activeSlide =
     albumSlides.length > 0
       ? albumSlides[Math.min(activePhotoSlide, albumSlides.length - 1)]
@@ -1415,10 +1415,7 @@ function App() {
                       key={album.id}
                       onClick={() => {
                         setActivePhotoId(album.id)
-                        const slideIndex = albumSlides.findIndex((item) => item.id === album.id)
-                        if (slideIndex >= 0) {
-                          setActivePhotoSlide(slideIndex)
-                        }
+                        setActivePhotoSlide(0)
                       }}
                       className={`flex h-full flex-col rounded-2xl border p-4 transition sm:p-5 ${
                         album.id === activePhotoId
