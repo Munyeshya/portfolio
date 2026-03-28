@@ -1,4 +1,10 @@
 import { useEffect, useState } from 'react'
+import { Document, Page, pdfjs } from 'react-pdf'
+
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  'pdfjs-dist/build/pdf.worker.min.mjs',
+  import.meta.url,
+).toString()
 
 const navItems = [
   { label: 'Home', href: '#home' },
@@ -21,9 +27,9 @@ const highlightCards = [
   },
   {
     title: 'Social Media',
-    text: 'Builds consistent content flows across Instagram, TikTok, LinkedIn, and Twitter/X with audience-aware execution.',
+    text: 'Builds consistent content flows across Instagram, WhatsApp Channel, LinkedIn, and Twitter/X with audience-aware execution.',
     icon: 'share',
-    platforms: ['Instagram', 'TikTok', 'LinkedIn', 'Twitter/X'],
+    platforms: ['Instagram', 'WhatsApp Channel', 'LinkedIn', 'Twitter/X'],
   },
   {
     title: 'Event Communication',
@@ -242,6 +248,15 @@ function Icon({ name, className = 'h-4 w-4' }) {
     )
   }
 
+  if (name === 'whatsapp') {
+    return (
+      <svg {...common}>
+        <path d="M12 4.5a7 7 0 0 0-6 10.6L5 19.5l4.6-0.9A7 7 0 1 0 12 4.5Z" />
+        <path d="M9.5 9.2c0.2-0.4 0.4-0.5 0.7-0.5h0.6c0.2 0 0.4 0 0.5 0.4l0.5 1.3c0.1 0.2 0.1 0.4-0.1 0.6l-0.4 0.5c0.5 0.9 1.2 1.6 2.1 2.1l0.5-0.4c0.2-0.2 0.4-0.2 0.6-0.1l1.3 0.5c0.4 0.1 0.4 0.3 0.4 0.5v0.6c0 0.3-0.1 0.5-0.5 0.7-0.4 0.2-1 0.3-1.6 0.1-1.1-0.3-2.4-1.1-3.5-2.2s-1.9-2.4-2.2-3.5c-0.2-0.6-0.1-1.2 0.1-1.6Z" />
+      </svg>
+    )
+  }
+
   if (name === 'linkedin') {
     return (
       <svg {...common}>
@@ -300,11 +315,35 @@ function App() {
     return storedTheme || 'dark'
   })
   const [activeCertificate, setActiveCertificate] = useState(null)
+  const [certificatePage, setCertificatePage] = useState(1)
+  const [certificatePages, setCertificatePages] = useState(0)
+  const [previewWidth, setPreviewWidth] = useState(820)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    const updatePreviewWidth = () => {
+      if (window.innerWidth < 640) {
+        setPreviewWidth(Math.max(window.innerWidth - 56, 240))
+        return
+      }
+
+      if (window.innerWidth < 1024) {
+        setPreviewWidth(Math.min(window.innerWidth - 96, 720))
+        return
+      }
+
+      setPreviewWidth(820)
+    }
+
+    updatePreviewWidth()
+    window.addEventListener('resize', updatePreviewWidth)
+
+    return () => window.removeEventListener('resize', updatePreviewWidth)
+  }, [])
 
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))
@@ -312,7 +351,7 @@ function App() {
 
   const platformIcons = {
     Instagram: 'instagram',
-    TikTok: 'tiktok',
+    'WhatsApp Channel': 'whatsapp',
     LinkedIn: 'linkedin',
     'Twitter/X': 'twitter',
   }
@@ -584,7 +623,11 @@ function App() {
                         <div className="mt-4 flex flex-wrap gap-2">
                           <button
                             type="button"
-                            onClick={() => setActiveCertificate(item)}
+                            onClick={() => {
+                              setCertificatePage(1)
+                              setCertificatePages(0)
+                              setActiveCertificate(item)
+                            }}
                             className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-3 py-2 text-xs font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
                           >
                             <Icon name="arrow" className="h-3.5 w-3.5" />
@@ -745,14 +788,63 @@ function App() {
             </div>
 
             <div className="flex-1 bg-white">
-              <iframe
-                src={activeCertificate.file}
-                title={activeCertificate.title}
-                className="h-full w-full"
-              />
+              <div className="flex h-full items-center justify-center overflow-auto bg-slate-200/70 p-3 sm:p-5">
+                <Document
+                  file={activeCertificate.file}
+                  loading={
+                    <p className="text-sm font-medium text-slate-700">Loading certificate...</p>
+                  }
+                  onLoadSuccess={({ numPages }) => {
+                    setCertificatePages(numPages)
+                    setCertificatePage(1)
+                  }}
+                  onLoadError={() => {
+                    setCertificatePages(0)
+                  }}
+                  error={
+                    <div className="max-w-md rounded-2xl border border-slate-300 bg-white p-5 text-center text-sm text-slate-700">
+                      Preview is unavailable in-app for this file. Use <span className="font-semibold">Open PDF</span> below.
+                    </div>
+                  }
+                >
+                  <Page
+                    pageNumber={certificatePage}
+                    width={previewWidth}
+                    renderAnnotationLayer={false}
+                    renderTextLayer={false}
+                  />
+                </Document>
+              </div>
             </div>
 
-            <div className="flex flex-wrap justify-end gap-3 border-t border-[var(--line)] px-5 py-4 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] px-5 py-4 sm:px-6">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCertificatePage((page) => Math.max(page - 1, 1))}
+                  disabled={certificatePage <= 1}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition enabled:hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Previous
+                </button>
+                <span className="text-sm text-[var(--muted)]">
+                  Page {certificatePage} of {certificatePages || 1}
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCertificatePage((page) =>
+                      Math.min(page + 1, certificatePages || 1),
+                    )
+                  }
+                  disabled={!certificatePages || certificatePage >= certificatePages}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition enabled:hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Next
+                </button>
+              </div>
+
+              <div className="flex flex-wrap justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setActiveCertificate(null)}
@@ -769,6 +861,7 @@ function App() {
                 Open PDF
                 <Icon name="arrow" />
               </a>
+              </div>
             </div>
           </div>
         </div>
