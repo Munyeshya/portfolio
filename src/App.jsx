@@ -706,7 +706,7 @@ function App() {
             <div className="relative flex flex-col justify-between gap-6 px-6 py-7 sm:px-8 sm:py-8 lg:px-10 lg:py-9">
               <div className="relative flex flex-wrap items-center gap-3">
                 <span className="rounded-full border border-[var(--line)] bg-[var(--panel)] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[var(--accent-strong)]">
-                  Communications Portfolio
+                  Portfolio
                 </span>
                 <span className="rounded-full border border-[var(--line)] px-3 py-1 text-[0.72rem] text-[var(--muted)]">
                   Kigali, Rwanda
@@ -719,7 +719,7 @@ function App() {
                 </p>
                 <h1 className="mt-4 max-w-xl text-4xl font-semibold leading-tight tracking-[-0.05em] text-[var(--heading)] sm:text-5xl">
                   <span className="hero-script mr-3 align-middle text-[var(--accent-strong)]">
-                    I,
+                    I ,
                   </span>
                   use visual storytelling to communicate with clarity, purpose, and confidence.
                 </h1>
