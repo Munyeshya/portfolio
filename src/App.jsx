@@ -982,7 +982,7 @@ function App() {
               text="This section is prepared for portfolio links hosted on cloud storage or external platforms. The structure stays concise so the work remains the focus."
             />
 
-            <div className="mt-8 grid gap-4 lg:grid-cols-3">
+            <div className="mt-8 grid gap-4 lg:grid-cols-2">
               {workSamples.map((item) => (
                 <article
                   key={item.title}
@@ -1138,7 +1138,8 @@ function App() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] bg-[var(--panel-strong)] px-5 py-4 sm:px-6">
+            <div className="border-t border-[var(--line)] bg-[var(--panel-strong)] px-5 py-4 sm:px-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -1166,14 +1167,6 @@ function App() {
                 </button>
               </div>
 
-              <div className="flex flex-wrap justify-end gap-3">
-              <button
-                type="button"
-                onClick={() => setActiveCertificate(null)}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
-              >
-                Close
-              </button>
               <a
                 href={activeCertificate.file}
                 target="_blank"
@@ -1243,7 +1236,7 @@ function App() {
                 ) : null}
               </div>
 
-              <div className="min-h-0 overflow-auto px-5 py-5 pb-24 sm:px-6">
+              <div className="min-h-0 overflow-auto px-5 py-5 sm:px-6">
                 <div className="space-y-4">
                   {videoItems.map((video, index) => (
                     <article
@@ -1294,28 +1287,6 @@ function App() {
               </div>
             </div>
 
-            <div className="border-t border-[var(--line)] bg-[var(--panel-strong)] px-5 py-4 sm:px-6">
-              <div className="flex flex-wrap justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setIsVideoModalOpen(false)}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
-                >
-                  Close
-                </button>
-                {activeVideo ? (
-                  <a
-                    href={activeVideo.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
-                  >
-                    Open video
-                    <Icon name="arrow" />
-                  </a>
-                ) : null}
-              </div>
-            </div>
           </div>
         </div>
       ) : null}
@@ -1450,28 +1421,6 @@ function App() {
               </div>
             </div>
 
-            <div className="border-t border-[var(--line)] bg-[var(--panel-strong)] px-5 py-4 sm:px-6">
-              <div className="flex flex-wrap justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setIsAlbumModalOpen(false)}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
-                >
-                  Close
-                </button>
-                {activePhoto ? (
-                  <a
-                    href={activePhoto.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium text-[var(--heading)] transition hover:border-[var(--accent)]"
-                  >
-                    Open album
-                    <Icon name="arrow" />
-                  </a>
-                ) : null}
-              </div>
-            </div>
           </div>
         </div>
       ) : null}
