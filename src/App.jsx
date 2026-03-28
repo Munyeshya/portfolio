@@ -130,8 +130,10 @@ const workSamples = [
 
 const directedVideos = [
   {
-    url: 'https://www.instagram.com/reel/DJJRKRttAfm/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
+    url: 'https://www.instagram.com/reels/DJJRKRttAfm/',
     platform: 'Instagram Reel',
+    customTitle:
+      'From day one, the new Keplerians are already loving it. Here’s what they’re enjoying most.',
   },
   {
     url: 'https://youtu.be/UfF58Z97ws0',
@@ -420,6 +422,7 @@ function App() {
             ...video,
             id: `${video.platform}-${index}`,
             title:
+              video.customTitle ||
               data.title ||
               (video.platform === 'Instagram Reel'
                 ? 'Instagram reel title unavailable from public metadata'
@@ -431,6 +434,7 @@ function App() {
             ...video,
             id: `${video.platform}-${index}`,
             title:
+              video.customTitle ||
               video.platform === 'Instagram Reel'
                 ? 'Instagram first comment unavailable without platform access'
                 : `Directed video ${index + 1}`,
@@ -450,7 +454,7 @@ function App() {
       directedVideos.map((video, index) => ({
         ...video,
         id: `${video.platform}-${index}`,
-        title: 'Loading video...',
+        title: video.customTitle || 'Loading video...',
         status: 'loading',
       })),
     )
