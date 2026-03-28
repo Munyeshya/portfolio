@@ -1057,7 +1057,7 @@ function App() {
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4">
               <a
                 href="mailto:alexissndayishimiyee@gmail.com"
                 className="rounded-2xl border border-[var(--line)] bg-[var(--panel-strong)] p-5 transition hover:border-[var(--accent)]"
